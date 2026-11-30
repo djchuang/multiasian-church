@@ -11,15 +11,11 @@ image: "/wp-content/uploads/2016/11/multiasian-600h.png"
 
 ![MultiAsian.Church](/wp-content/uploads/2021/09/1631137564-1024x799.jpg)
 
-**MultiAsian.Church** is a strategic guide for ministry by Asian Americans, for Asian Americans and non-Asians too, in a multiethnic world.
+**MultiAsian.Church** is a strategic guide for ministry by Asian Americans, for Asian Americans and non-Asians too, in a multiethnic world. **DJ Chuang** has crammed this book with the latest demographics, statistics, real-life examples, stories, and recommendations to quickly inject the reader with pertinent information for ministering among the fastest growing racial ethnic group in America.
 
-**DJ Chuang** has crammed this book with the latest demographics, statistics, real-life examples, stories, and recommendations to quickly inject the reader with pertinent information for ministering among the fastest growing racial ethnic group in America.
+The book was published in 2016. Now in 2026, you can use this **[Gemini Notebook to interact with the book's content](https://notebook.google.com/notebook/9bcd5a31-b945-4493-ae6b-1a35bf16b050)** *(powered by Gemini AI • Google login required)*
 
-Now in 2026, you can use this **[NotebookLM to interact with the content of MultiAsian.Church](https://notebooklm.google.com/notebook/9bcd5a31-b945-4493-ae6b-1a35bf16b050)** !!!!!!
-
-[MultiAsian.Church QA bot](https://notebooklm.google.com/notebook/9bcd5a31-b945-4493-ae6b-1a35bf16b050)
-
-*(powered by Gemini AI; Google login required)*
+[![Gemini Notebook](https://img.shields.io/badge/Gemini%20Notebook-orange)](https://notebook.google.com/notebook/9bcd5a31-b945-4493-ae6b-1a35bf16b050)
 
 ---
 
