@@ -21,4 +21,11 @@ The book was published in 2016. Now in 2026, you can use this **[Gemini Notebook
 
 ### Find a multiethnic church with Asian Americans near you
 
-[Directory of Multi-Asian Churches](/directory/)
+[Directory of Multi-Asian Churches](https://airtable.com/app7xMkF8rSLZNkDY/shrPmzRnP5072tZgH/tblq7H7wB4p7E8U60?viewControls=on)
+
+---
+
+### Author's Note (November 2026)
+
+Since the book's publication 10 years ago, a lot of life has happened. And many more Asian Americans are leading MultiAsian churches & more.  This website is being kept online for historical purposes; no longer updated. Get in touch with the author at [djchuang.com](https://djchuang.com)
+
