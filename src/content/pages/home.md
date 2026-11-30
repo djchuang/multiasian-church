@@ -15,7 +15,6 @@ image: "/wp-content/uploads/2016/11/multiasian-600h.png"
 
 **DJ Chuang** has crammed this book with the latest demographics, statistics, real-life examples, stories, and recommendations to quickly inject the reader with pertinent information for ministering among the fastest growing racial ethnic group in America.
 
-Buy **MultiAsian.Church** in a [digital edition](/ebook/) ([Amazon Kindle](/kindle/) | [Nook](/nook/)) or [print edition](/book/) ([amazon.com](/book/)).
 
 Now in 2026, you can use this **[NotebookLM to interact with the content of MultiAsian.Church](https://notebooklm.google.com/notebook/9bcd5a31-b945-4493-ae6b-1a35bf16b050)** !!!!!!
 
