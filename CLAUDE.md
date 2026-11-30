@@ -1,0 +1,19 @@
+# MultiAsian.Church site
+
+Static site built with Astro 5, hosted on Cloudflare Pages. Every push to `main` deploys.
+
+## Where things live
+- `src/content/posts/*.md` – blog posts and book chapters. URL comes from the `permalink` front matter field, not the file name.
+- `src/content/pages/**/*.md` – pages. `home.md` is the home page body; `blog.md` is the blog intro.
+- `draft: true` in front matter keeps an entry out of the build.
+- `src/data/nav.json` – main menu. `src/data/book.json` – chapter order for the home page contents list and previous/next links.
+- `src/styles/global.css` – all styling. Colors and fonts are tokens at the top of the file; keep the dark mode block in sync.
+- `src/layouts/Base.astro` – head, header, footer. `src/components/Header.astro` – menu.
+- `public/_redirects` – Cloudflare Pages redirects (short links like /book/, /kindle/).
+- `public/wp-content/uploads/` – images from the old WordPress site, same paths as before.
+
+## Rules
+- Keep existing permalinks unchanged so old links and search results still work. If a URL must change, add a 301 in `public/_redirects`.
+- New posts: copy an existing post's front matter, set a new `permalink`, `date`, and `draft: false`.
+- Run `npm run build` before committing; it fails if two entries share a URL.
+- Don't re-run `npm run convert` after hand edits: it overwrites everything in `src/content`.

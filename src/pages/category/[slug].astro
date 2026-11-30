@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import { publishedPosts, formatDate, slugify } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  const names = [...new Set(posts.flatMap((p) => p.data.categories))];
+  return names.map((name) => ({
+    params: { slug: slugify(name) },
+    props: { name, posts: posts.filter((p) => p.data.categories.includes(name)) },
+  }));
+}
+const { name, posts } = Astro.props;
+---
+<Base title={name}>
+  <div class="wrap prose">
+    <h1>{name}</h1>
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li><a href={p.data.permalink}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
+      ))}
+    </ul>
+  </div>
+</Base>

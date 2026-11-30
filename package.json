@@ -1,0 +1,17 @@
+{
+  "name": "multiasian-church",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "convert": "python3 scripts/wp2md.py",
+    "fetch-images": "bash scripts/fetch-images.sh"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "5.18.2"
+  }
+}

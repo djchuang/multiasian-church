@@ -1,0 +1,37 @@
+# Cloudflare Pages redirects. One rule per line: source  destination  status
+# Carried over from the WordPress Redirection plugin (enabled rules only).
+
+/posts/          /blog/                                                   301
+/feed/           /rss.xml                                                 301
+/resources       /data/                                                   301
+/resources/      /data/                                                   301
+/exchurches      https://www.pinterest.com/djchuang/ex-church/            301
+/exchurches/     https://www.pinterest.com/djchuang/ex-church/            301
+/exchurch        https://www.pinterest.com/djchuang/ex-church/            301
+/exchurch/       https://www.pinterest.com/djchuang/ex-church/            301
+/book            https://u.djchuang.com/multiasianchurch                  301
+/book/           https://u.djchuang.com/multiasianchurch                  301
+/amazon          https://u.djchuang.com/multiasianchurch                  301
+/amazon/         https://u.djchuang.com/multiasianchurch                  301
+/kindle          https://u.djchuang.com/multiasian                        301
+/kindle/         https://u.djchuang.com/multiasian                        301
+/nook            https://u.djchuang.com/2cXp1eA                           301
+/nook/           https://u.djchuang.com/2cXp1eA                           301
+/bn              https://u.djchuang.com/2gbvUFK                           301
+/bn/             https://u.djchuang.com/2gbvUFK                           301
+/ibooks          https://u.djchuang.com/2dSH5aQ                           301
+/ibooks/         https://u.djchuang.com/2dSH5aQ                           301
+/ibook           https://u.djchuang.com/2dSH5aQ                           301
+/ibook/          https://u.djchuang.com/2dSH5aQ                           301
+/kobo            https://u.djchuang.com/2dz6OTM                           301
+/kobo/           https://u.djchuang.com/2dz6OTM                           301
+/download        https://u.djchuang.com/2lCR3hu                           301
+/download/       https://u.djchuang.com/2lCR3hu                           301
+/new-ebook-page  https://gumroad.com/l/multiasian-church                  301
+/new-ebook-page/ https://gumroad.com/l/multiasian-church                  301
+/specialdl       https://drive.google.com/file/d/0B9EbcIuh6W3vbkRLNjg4QlhON00/view?usp=sharing&resourcekey=0-jY7QxsgnsHG1duhWXaWx_w  301
+/specialdl/      https://drive.google.com/file/d/0B9EbcIuh6W3vbkRLNjg4QlhON00/view?usp=sharing&resourcekey=0-jY7QxsgnsHG1duhWXaWx_w  301
+/audiobook       https://www.youtube.com/watch?v=9B-fg49dY38&list=PLxEFvnvbM4fMVsk2fDhJx6Q0VKMIbY0vz  301
+/audiobook/      https://www.youtube.com/watch?v=9B-fg49dY38&list=PLxEFvnvbM4fMVsk2fDhJx6Q0VKMIbY0vz  301
+/core            https://www.youtube.com/watch?v=p6ryBKqM-Bc&list=PLxEFvnvbM4fP1MOJjQsL4KLVkPSHBpN75&pp=gAQBiAQB  301
+/core/           https://www.youtube.com/watch?v=p6ryBKqM-Bc&list=PLxEFvnvbM4fP1MOJjQsL4KLVkPSHBpN75&pp=gAQBiAQB  301

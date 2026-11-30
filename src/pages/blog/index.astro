@@ -1,0 +1,19 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { publishedPosts, formatDate } from "../../lib/site";
+const intro = await getEntry("pages", "blog");
+const { Content } = await render(intro!);
+const posts = await publishedPosts();
+---
+<Base title="Blog">
+  <div class="wrap prose">
+    <h1>Blog</h1>
+    <Content />
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li><a href={p.data.permalink}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
+      ))}
+    </ul>
+  </div>
+</Base>

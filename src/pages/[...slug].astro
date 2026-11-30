@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import book from "../data/book.json";
+import { formatDate, slugify } from "../lib/site";
+
+export async function getStaticPaths() {
+  // Pages handled by their own templates
+  const SKIP = new Set(["home", "blog", "posts"]);
+  const pages = await getCollection("pages", (p) => !p.data.draft && !SKIP.has(p.id));
+  const posts = await getCollection("posts", (p) => !p.data.draft);
+  const seen = new Set<string>();
+  return [...pages.map((e) => ({ e, kind: "page" })), ...posts.map((e) => ({ e, kind: "post" }))].map(({ e, kind }) => {
+    const slug = e.data.permalink.replace(/^\/|\/$/g, "");
+    if (seen.has(slug)) throw new Error(`Two entries use the URL /${slug}/`);
+    seen.add(slug);
+    return { params: { slug }, props: { entry: e, kind } };
+  });
+}
+
+const { entry, kind } = Astro.props;
+const { Content } = await render(entry);
+const idx = book.chapters.indexOf(entry.id);
+const allPosts = kind === "post" && idx >= 0 ? await getCollection("posts") : [];
+const find = (slug?: string) => allPosts.find((p) => p.id === slug && !p.data.draft);
+const prev = idx > 0 ? find(book.chapters[idx - 1]) : undefined;
+const next = idx >= 0 ? find(book.chapters[idx + 1]) : undefined;
+---
+<Base title={entry.data.title} description={entry.data.excerpt} image={entry.data.image}>
+  <article class="wrap prose">
+    <header class="entry-header">
+      <h1>{entry.data.title}</h1>
+      {kind === "post" && (
+        <p class="meta">
+          <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date)}</time>
+          {"categories" in entry.data && entry.data.categories.length > 0 && (
+            <> in {entry.data.categories.map((c, i) => <>{i > 0 && ", "}<a href={`/category/${slugify(c)}/`}>{c}</a></>)}</>
+          )}
+        </p>
+      )}
+    </header>
+    <Content />
+    {(prev || next) && (
+      <nav class="chapter-nav" aria-label="Book chapters">
+        {prev ? <a rel="prev" href={prev.data.permalink}><small>Previous</small>{prev.data.title}</a> : <span />}
+        {next ? <a rel="next" href={next.data.permalink}><small>Next</small>{next.data.title}</a> : <span />}
+      </nav>
+    )}
+  </article>
+</Base>

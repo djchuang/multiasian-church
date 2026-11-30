@@ -1,0 +1,49 @@
+[
+  {
+    "label": "About",
+    "href": "/about/",
+    "children": [
+      {
+        "label": "Endorsements",
+        "href": "/endorsements/"
+      }
+    ]
+  },
+  {
+    "label": "Blog",
+    "href": "/blog/",
+    "children": []
+  },
+  {
+    "label": "Directory",
+    "href": "/directory/",
+    "children": []
+  },
+  {
+    "label": "Resources",
+    "href": "/data/",
+    "children": [
+      {
+        "label": "Articles",
+        "href": "/data/articles/"
+      },
+      {
+        "label": "Books",
+        "href": "/data/books/"
+      },
+      {
+        "label": "Number of Asian American churches in the USA",
+        "href": "/data/number-of-churches/"
+      },
+      {
+        "label": "Largest Korean and Chinese Churches in North America",
+        "href": "/data/largest-korean-and-chinese-churches-in-north-america/"
+      }
+    ]
+  },
+  {
+    "label": "Buy the Book",
+    "href": "/book/",
+    "children": []
+  }
+]

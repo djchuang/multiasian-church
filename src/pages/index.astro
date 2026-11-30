@@ -1,0 +1,55 @@
+---
+import { getEntry, getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import book from "../data/book.json";
+import { SITE, publishedPosts, formatDate } from "../lib/site";
+
+const home = await getEntry("pages", "home");
+const { Content } = await render(home!);
+const posts = await getCollection("posts");
+const chapters = book.chapters
+  .map((slug) => posts.find((p) => p.id === slug))
+  .filter((p) => p && !p.data.draft);
+const recent = (await publishedPosts())
+  .filter((p) => !book.chapters.includes(p.id))
+  .slice(0, 5);
+---
+<Base image={home!.data.image}>
+  <section class="hero">
+    <div class="wrap">
+      <h1>A future for Asian Americans in a multiethnic world</h1>
+      <p><a class="button" href="/book/">Get the book</a> <a class="button quiet" href="#contents">Read it here</a></p>
+    </div>
+  </section>
+
+  <div class="wrap prose home-content"><Content /></div>
+
+  <section id="contents" class="contents">
+    <div class="wrap">
+      <h2>Read the book</h2>
+      <ol class="chapter-list">
+        {chapters.map((p) => {
+          const m = p!.data.title.match(/^Chapter (\d+):\s*(.*)$/);
+          return (
+            <li>
+              <a href={p!.data.permalink}>
+                <span class="num" aria-hidden="true">{m ? m[1] : ""}</span>
+                <span class="name">{m ? m[2] : p!.data.title}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap recent">
+    <h2>From the blog</h2>
+    <ul class="post-list">
+      {recent.map((p) => (
+        <li><a href={p.data.permalink}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
+      ))}
+    </ul>
+    <p><a href="/blog/">All posts</a></p>
+  </section>
+</Base>

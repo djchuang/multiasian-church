@@ -1,0 +1,38 @@
+---
+import nav from "../data/nav.json";
+import { SITE } from "../lib/site";
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => href !== "/" && path.startsWith(href);
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="/">MultiAsian<span>.Church</span></a>
+    <nav aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            {item.children.length ? (
+              <details>
+                <summary class={isCurrent(item.href) ? "current" : ""}>{item.label}</summary>
+                <ul>
+                  <li><a href={item.href}>{item.label === "Resources" ? "All resources" : `${item.label} overview`}</a></li>
+                  {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+                </ul>
+              </details>
+            ) : (
+              <a href={item.href} class={isCurrent(item.href) ? "current" : ""}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+<script>
+  // Close any open dropdown when clicking elsewhere or opening another
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".site-header details[open]").forEach((d) => {
+      if (!d.contains(e.target as Node)) d.removeAttribute("open");
+    });
+  });
+</script>
