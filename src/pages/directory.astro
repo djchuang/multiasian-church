@@ -7,7 +7,6 @@ import churches from "../data/churches.json";
 // Title and text come from src/content/pages/directory.md; the list from src/data/churches.json.
 const page = (await getEntry("pages", "directory"))!;
 const { Content } = await render(page);
-const thisYear = new Date().getFullYear();
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 ---
 <Base title={page.data.title} description={page.data.excerpt} image={page.data.image}>
@@ -24,10 +23,10 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     <ul class="church-list" id="churches">
       {churches.map((c) => (
         <li>
-          <h2><a href={c.url}>{c.name}</a></h2>
+          <h2>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</h2>
           <p class="place">{c.city}, {c.state}</p>
-          {(c.pastor || c.year) && <p>{[c.pastor && `Pastor: ${c.pastor}`, c.year && (c.year.endsWith("?") ? `Started around ${c.year.slice(0, 4)}` : `${Number(c.year) > thisYear ? "Starting" : "Started"} ${c.year}`)].filter(Boolean).join(" · ")}</p>}
-          <p class="site">{host(c.url)}</p>
+          {(c.pastor || c.year) && <p>{[c.pastor && `Pastor: ${c.pastor}`, c.year && (c.year.endsWith("?") ? `Est. around ${c.year.slice(0, 4)}` : `Est. ${c.year}`)].filter(Boolean).join(" · ")}</p>}
+          {c.url && <p class="site"><a href={c.url}>{host(c.url)}</a></p>}
         </li>
       ))}
     </ul>
