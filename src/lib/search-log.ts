@@ -2,8 +2,8 @@
 // Only the search, the number of results and where it was made are sent; the script adds the time.
 import { normalize } from "./directory";
 
-// Web app address of scripts/search-log.gs, ending in /exec. Nothing is sent while this is empty.
-const ENDPOINT = "";
+// Web app address of scripts/search-log.gs, ending in /exec. Empty it to stop logging.
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZpD8yguJSNTtP7Sj7nd0MdYu1KNmQqKeyTjrnGlfr18MwZ2UAclxeMdE5fkwc5SbKpw/exec";
 
 export type SearchSource = "home page" | "directory" | "link";
 interface Search { find: string; near: string; results: number; from: SearchSource; }
