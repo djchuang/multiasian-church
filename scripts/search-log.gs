@@ -1,8 +1,9 @@
 // Google Apps Script for the church spreadsheet. It adds directory searches to the "search log" tab and
-// churches sent from /add/ to the "church-data" tab.
+// churches sent from /add/ to the "church-data" tab, and emails messages sent from /contact/.
 // It runs inside the spreadsheet (Extensions > Apps Script), not in this repo. After changing it here,
 // paste it there, then Deploy > Manage deployments > Edit > New version, which keeps the same address.
-// Anyone can post to its address, so it can only add rows to those two tabs and never returns sheet data.
+// Anyone can post to its address, so it can only add rows to those two tabs and email CONTACT_TO.
+// It never returns sheet data, and contact messages are not saved in the sheet.
 
 /** @OnlyCurrentDoc */
 
@@ -13,6 +14,8 @@ const CHURCH_TAB = "church-data";
 const CHURCHES_PER_DAY = 100;
 // The "public" tab leaves out rows with this in Flag, so they stay off the site until it is cleared
 const REVIEW = "Needs review";
+const CONTACT_TO = "djchuang@multiasian.church"; // fixed here, so the form can't email anyone else
+const MESSAGES_PER_DAY = 50; // Google also limits how many emails a script may send each day
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -20,6 +23,7 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
     if (data.type === "church") return reply(addChurch(data));
+    if (data.type === "contact") return reply(sendMessage(data));
     const find = clean(data.find), near = clean(data.near);
     if ((!find && !near) || isPrivate(find) || isPrivate(near)) return reply("skipped");
     const results = Math.min(Math.max(Math.floor(Number(data.results)) || 0, 0), 9999);
@@ -92,6 +96,31 @@ function addChurch(data) {
   return "added";
 }
 
+// Emails one message from /contact/. Replying to it writes to the person who sent it.
+function sendMessage(data) {
+  if (data.trap) return "sent"; // a hidden box that only bots fill in
+  const line = (value, max) => String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, max);
+  const name = line(data.name, 100), email = line(data.email, 100), phone = line(data.phone, 40);
+  const message = String(data.message == null ? "" : data.message).trim().slice(0, 5000);
+  if (!name || !message || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/.test(email)) return "missing";
+  if (!underLimit("messages", MESSAGES_PER_DAY)) return "full";
+  MailApp.sendEmail({
+    to: CONTACT_TO,
+    replyTo: email,
+    name: "MultiAsian.Church contact form",
+    subject: `Contact form: ${name}`,
+    body: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "not given"}\n\n${message}\n\n--\nSent from https://multiasian.church/contact/`,
+  });
+  return "sent";
+}
+
+// Run this once in the Apps Script editor before deploying. Google asks for permission to send email,
+// then a test message arrives at CONTACT_TO.
+function testContactEmail() {
+  const answer = sendMessage({ name: "Test", email: CONTACT_TO, message: "The contact form can send email." });
+  if (answer !== "sent") throw new Error(`Not sent: ${answer}`);
+}
+
 // Counts one more use today. False once the day's limit is reached.
 function underLimit(key, limit) {
   const props = PropertiesService.getScriptProperties();
@@ -105,7 +134,7 @@ function underLimit(key, limit) {
 
 // Opening the address in a browser shows this, to check which version is deployed
 function doGet() {
-  return reply("Running: search log and new churches.");
+  return reply("Running: search log, new churches and contact form.");
 }
 
 const reply = (text) => ContentService.createTextOutput(text);
