@@ -56,7 +56,7 @@ I also sincerely invite your thoughts, questions, and comments to be posted onli
 
 Or, we can have a private conversation using any one of the communication channels readily available: email (djchuang@multiasian.church), phone (949-243-7260, or social media (twitter @djchuang or Facebook [m.me/djchuang](http://m.me/djchuang)). It’s your call and I’m listening.
 
-Finally, I’ll be adding resources and links at multiasian.church as readers contribute and new publications are released. To stay in touch, subscribe to email updates at [multiasian.church/subscribe](/subscribe/) and like the Facebook page at [facebook.com/multiasian.church](http://facebook.com/multiasian.church).
+Finally, I’ll be adding resources and links at multiasian.church as readers contribute and new publications are released. To stay in touch, like the Facebook page at [facebook.com/multiasian.church](http://facebook.com/multiasian.church).
 
 What are you waiting for? The possibilities and the potential for a brighter future are limitless. The future is what we make of it.
 
