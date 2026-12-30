@@ -2,7 +2,8 @@
 import { getEntry, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import SearchBar from "../components/SearchBar.astro";
-import { SITE, publishedPosts, formatDate } from "../lib/site";
+import { publishedPosts, formatDate, urlOf } from "../lib/site";
+import site from "../data/site.json";
 
 const home = await getEntry("pages", "home");
 const { Content } = await render(home!);
@@ -11,13 +12,13 @@ const recent = (await publishedPosts()).slice(0, 5);
 <Base image={home!.data.image}>
   <section class="hero">
     <div class="wrap">
-      <h1>Asian Americans in a Multiethnic World</h1>
+      <h1>{site.homeHeading}</h1>
     </div>
   </section>
 
   <section class="finder home-finder">
     <div class="wrap">
-      <h2>Find a multiethnic church with Asian Americans near you</h2>
+      <h2>{site.searchHeading}</h2>
       <SearchBar />
       <p><a href="/directory/">See the whole directory</a></p>
     </div>
@@ -30,7 +31,7 @@ const recent = (await publishedPosts()).slice(0, 5);
     <h2>From the blog</h2>
     <ul class="post-list">
       {recent.map((p) => (
-        <li><a href={p.data.permalink}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
+        <li><a href={urlOf(p)}>{p.data.title}</a> <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></li>
       ))}
     </ul>
     <p><a href="/blog/">All posts</a></p>

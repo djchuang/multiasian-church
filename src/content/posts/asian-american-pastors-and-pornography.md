@@ -17,7 +17,7 @@ While it's possible for someone to have a double life, doing Bible teaching or C
 
 [Watch this video](https://youtu.be/Iimg8G1Om7A) of a candid conversation with Roy Kim, a sex addiction Christian therapist in Southern California. He was previously a Korean American pastor and he provides honest talk and practical encouragement, as we unpack what it looks like to experience freedom from your darkest pains and healing for your deepest wounds.
 
-<div class="embed video"><iframe src="https://www.youtube-nocookie.com/embed/Iimg8G1Om7A" title="YouTube video" loading="lazy" allowfullscreen></iframe></div>
+https://www.youtube.com/watch?v=Iimg8G1Om7A
 
 ### Resources
 
@@ -27,7 +27,7 @@ Roy Kim's [New Legacy Counseling](https://www.newlegacycounseling.com/) @ [newle
 
 [Episode 3x08 - Sex Addiction and the Church](https://soundcloud.com/centeringpodcast/3x08-sex-addiction-and-the-church) @ [Centering: The Asian American Christian Podcast](https://sparks.fuller.edu/centered/category/listen/centering/)
 
-<div class="embed audio"><iframe src="https://w.soundcloud.com/player/?url=https://soundcloud.com/centeringpodcast/3x08-sex-addiction-and-the-church" title="SoundCloud audio" height="166" loading="lazy"></iframe></div>
+https://soundcloud.com/centeringpodcast/3x08-sex-addiction-and-the-church
 > Asian America - including our churches and pastors - has a problem with sex addiction.
 >
 > What separates a healthy sex drive from an addiction? How can we reduce stigma, isolation and judgment in our churches and replace it with growth and the work of healing? This week, marriage and family therapist Roy Kim joins Jessica to talk about his own experiences with sex addiction and counseling.

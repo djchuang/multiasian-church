@@ -15,7 +15,11 @@ The multiasian.church site, converted from WordPress to Astro and hosted on Clou
 4. Check the `*.pages.dev` preview, then add multiasian.church under Custom domains.
 
 ## Editing
-Open this folder in Claude Code and ask for changes. `CLAUDE.md` explains the layout to it.
+Go to https://multiasian.church/admin/, choose **Sign In Using Access Token** and paste a GitHub token. Saving commits the change to `main`, and the site updates a minute or two later.
+
+To make a token, open GitHub > Settings > Developer settings > Fine-grained tokens. Pick only this repository and give it **Contents: Read and write**. Treat it like a password. Only people with write access to this repository can sign in.
+
+For anything the editor doesn't cover, open this folder in Claude Code and ask for changes. `CLAUDE.md` explains the layout to it.
 
 ## Re-converting
 `npm run convert path/to/export.xml` regenerates `src/content` from a WordPress export. It replaces hand edits, so only use it before you start editing.

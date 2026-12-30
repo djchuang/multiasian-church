@@ -3,9 +3,12 @@
 Static site built with Astro 5, hosted on Cloudflare Pages. Every push to `main` deploys.
 
 ## Where things live
-- `src/content/posts/*.md` – blog posts and book chapters. URL comes from the `permalink` front matter field, not the file name.
-- `src/content/pages/**/*.md` – pages. `home.md` is the home page body; `blog.md` is the blog intro.
+- `src/content/posts/*.md` – blog posts and book chapters. URL comes from the `permalink` front matter field, or from the file name when there is none.
+- `src/content/pages/*.md` – pages. Keep them in this one folder, since the editor doesn't list subfolders. `home.md` is the home page body; `blog.md` is the blog intro.
 - `draft: true` in front matter keeps an entry out of the build.
+- `public/admin/` – the editor at /admin/ (Sveltia CMS). `config.yml` lists what it can edit; `index.html` pins the version, so change the version and `integrity` hash together. Sign-in is a GitHub token with write access to this repo; never put one in the code. A new front matter field, category or data file needs adding to `config.yml` too. Church listings stay out of it.
+- `src/data/site.json` – home page headings, tagline and footer text.
+- `src/plugins/remark-embeds.mjs` – turns a YouTube, Spotify, SoundCloud, Facebook video or Airtable embed address alone on its own line into a player. Use that in Markdown instead of iframe HTML.
 - `src/data/nav.json` – main menu. `src/data/book.json` – chapter order for the home page contents list and previous/next links.
 - `src/pages/directory.astro` – church directory at /directory/. Its text is in `src/content/pages/directory.md`, search rules in `src/lib/directory.ts`.
 - `src/pages/add.astro` – the form at /add/. It adds a row to the "church-data" tab of the church spreadsheet through `scripts/search-log.gs`, with the time in Source Notes and "Needs review" in Flag. The "public" tab leaves out rows flagged "Needs review", so clearing that cell is what approves a church. Its intro text is in `src/content/pages/add.md`.
@@ -17,7 +20,7 @@ Static site built with Astro 5, hosted on Cloudflare Pages. Every push to `main`
 - `src/styles/global.css` – all styling. Colors and fonts are tokens at the top of the file; keep the dark mode block in sync.
 - `src/layouts/Base.astro` – head, header, footer. `src/components/Header.astro` – menu.
 - `public/_redirects` – Cloudflare Pages redirects (short links like /book/, /kindle/).
-- `public/wp-content/uploads/` – images from the old WordPress site, same paths as before.
+- `public/wp-content/uploads/` – images from the old WordPress site, same paths as before. New uploads from the editor go here too.
 - `src/lib/search-log.ts` – sends each /directory/ search to the "search log" tab of the church spreadsheet, through the Google Apps Script in `scripts/search-log.gs`. Record only the search itself, never anything about the visitor.
 
 ## Rules

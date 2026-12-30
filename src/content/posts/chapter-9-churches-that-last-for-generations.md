@@ -26,9 +26,9 @@ An ex-church building is a sobering picture of what could be the future of your 
 
 > Judges 2:10 (ESV) — "And all that generation also were gathered to their fathers. And there arose another generation after them who did not know the Lord or the work that he had done for Israel."
 
-Churches have a natural life span; most churches are planted to reach young adults and young families. These young families have children that grow up to be teenagers and those teenagers leave home for college. When the church’s founding members become absent from body and present with the Lord, the church’s vitality naturally declines. One church expert has noted that the average life of a church is about the same as that of the average human: 70 years. <<http://djchuang.com/2011/churches-dying-with-dignity-and-recycling/>>
+Churches have a natural life span; most churches are planted to reach young adults and young families. These young families have children that grow up to be teenagers and those teenagers leave home for college. When the church’s founding members become absent from body and present with the Lord, the church’s vitality naturally declines. One church expert has noted that the average life of a church is about the same as that of the average human: 70 years. (<http://djchuang.com/2011/churches-dying-with-dignity-and-recycling/>)
 
-For a more thorough explanation about the natural life cycle that all churches go through, get the free eBook by Geoff Surratt titled “Measuring the Orchard: Changing the Scorecard on Church Growth.” <<https://exponential.org/resource-ebooks/measuring-the-orchard/>>
+For a more thorough explanation about the natural life cycle that all churches go through, get the free eBook by Geoff Surratt titled “Measuring the Orchard: Changing the Scorecard on Church Growth.” (<https://exponential.org/resource-ebooks/measuring-the-orchard/>)
 
 Some churches are able to continue its Gospel witness beyond one generation because its church leaders held on to “the faith that was once for all delivered to the saints” (Jude 1:3, ESV) rather than onto traditions per se. When I talk with the first generation Asian church leaders, I’m most frequently asked: “How do we keep our children in church?” I think a better question might be: “How do we reach our children’s friends and classmates?” or “How do we reach the next generation?”
 
@@ -36,7 +36,7 @@ Churches that recognize its responsibility to reach the next generation with the
 
 In the remainder of this chapter, you will read the first-hand accounts of three churches that discerned when to take big steps of faith to make adjustments so that a future generation can experience a vibrant faith that was practical and relevant for them, and the church could continue its mission to proclaim the Gospel from one generation to the next. A word of thanks to each church for granting permission for their history to be published here, in their own words, to honor their legacy.
 
-The first church history is from Evergreen Baptist Church of Los Angeles, now 91 years old. Evergreen has served multiple generations over the years: started with first-generation Japanese-Americans, then English-speaking Japanese-Americans, and then multiple Asian American ethnicities and now a multi-ethnic and multi-racial diversity in its neighborhood. <Via <http://www.ebcla.org/index.php/category/about/> >
+The first church history is from Evergreen Baptist Church of Los Angeles, now 91 years old. Evergreen has served multiple generations over the years: started with first-generation Japanese-Americans, then English-speaking Japanese-Americans, and then multiple Asian American ethnicities and now a multi-ethnic and multi-racial diversity in its neighborhood. (Via <http://www.ebcla.org/index.php/category/about/>)
 
 > In 1925, nearsighted young Japanese Pastor Haruye Shibata boldly accepted the challenge from the Los Angeles Baptist City Mission Society and steamed slowly across the Pacific to the hostile denizen known as Boyle Heights (East LA). His first converts were the Issei (first-generation Japanese-American) pioneers. None of them were wealthy, but they soon learned the joy of sacrificial giving. Boyle Heights Baptist Church eventually became a special gathering place for them and their families.
 
@@ -78,7 +78,7 @@ The first church history is from Evergreen Baptist Church of Los Angeles, now 91
 
 While this history covered a lot of details, it’s also worth noting how the two Evergreen churches have also been fruitful over the years by planting a number of other churches, including [Epic Church](http://www.epicchurch.net) in Fullerton, California, [Lifesong Community Church](http://lifesongcc.com) in Chino, California, and [Seeds of Life Church](http://www.seedsoflife.org) in Alhambra, California.
 
-The second church history features Bay Area Chinese Bible Church, a 60 year-old church near the Oakland area. <Via <http://www.bacbc.org/about-us.html>>
+The second church history features Bay Area Chinese Bible Church, a 60 year-old church near the Oakland area. (Via <http://www.bacbc.org/about-us.html>)
 
 > Bay Area Chinese Bible Church (BACBC) has a very rich and interesting history in the East Bay side of the San Francisco Bay Area. In the summer of 1956, Pastor Sen and June Wong held a two‑week Vacation Bible School in their duplex apartment on East 27th Street in Oakland. There was an average daily attendance of approximately 20 children and adults. That November, the Lord led the Wongs to start a Sunday School class in their home.
 
@@ -98,7 +98,7 @@ The second church history features Bay Area Chinese Bible Church, a 60 year-old 
 
 When I visited Bay Area Chinese Bible Church several years ago, I was encouraged to see the church’s extra efforts to reach different groups of people by having multiple worship venues at its two locations (at that time), including: traditional Mandarin, contemporary Mandarin, Cantonese, traditional English, contemporary English, youth worship, and several others. I also often see their pastoral staff and key leaders attending the same church conferences I go to, indicative of their posture to learn from others and to grow together.
 
-The third church history comes from Quest Church in Seattle, Washington. <via <http://seattlequest.org/about/story-2/> >
+The third church history comes from Quest Church in Seattle, Washington. (via <http://seattlequest.org/about/story-2/>)
 
 > After three years of helping plant a church in the suburbs of Seattle (Lynnwood), Pastor Eugene and Minhee felt called to leave the suburbs and to shift from a homogenous (Asian) context to a multiethnic community. After several months in transition, they had their first gathering (7 people) in their living room. Soon thereafter, they began to lead a bible study in the University District. As the group grew, the gathering shifted from a bible study to a Sunday worship gathering. In June 2001, they moved locations to the Interbay/Ballard area and used the facility at Interbay Covenant Church. It was during this time that conversations of joining the Evangelical Covenant Church (ECC) became more deliberate. Within a few months, the church (then about 30 people) joyfully began its relationship with the  ECC. On October 14, 2001, Quest Church was officially launched.
 

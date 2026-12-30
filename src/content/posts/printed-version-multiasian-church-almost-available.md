@@ -13,6 +13,6 @@ The printed edition of [MultiAsian.Church](/) book is near completion and soon t
 
 Here's a brief video update with the author DJ Chuang unboxing the proof of the printed book that just arrived:
 
-<iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fdjchuang%2Fvideos%2Fvb.501183914%2F10154235933678915%2F%3Ftype%3D3&width=640&show_text=false&appId=161399457258849&height=345" width="640" height="345" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true"></iframe>
+https://www.facebook.com/djchuang/videos/vb.501183914/10154235933678915/
 
 You know what? You don't have to wait for the printed edition. You can purchase and instantly download the digital edition of [MultiAsian.Church](/) as an eBook today!

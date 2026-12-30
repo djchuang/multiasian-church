@@ -10,4 +10,4 @@ categories: ["Blog"]
 
 An online friend from afar named Alex generated this podcast episode conversation about the MultiAsian.Church book using an AI generator. So, in under 5 minutes, you can get a quick summary about the book.
 
-<div class="embed audio"><iframe src="https://open.spotify.com/embed/episode/1yH27dGXeD6S5a0X7IfCzp" title="Spotify episode" height="152" loading="lazy"></iframe></div>
+https://open.spotify.com/episode/1yH27dGXeD6S5a0X7IfCzp

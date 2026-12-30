@@ -12,7 +12,9 @@ When there are online discussions about topics related to what MultiAsian.Church
 
 Encouraging to find 2 recent blog posts from 2 Korean American pastors, [Steve Bang Lee](https://www.bangblogs.org/new-blog/2018/8-predictions-on-the-future-of-asian-american-churches) and [Thomas Hwang](http://www.tom-talks.org/blog/2018/1/10/can-the-asian-american-church-survive-alongside-the-megachurch), writing their thoughts on 2 pertinent issues regarding Asian American churches and the churches where Asian Americans attend.
 
-[gallery columns="4" link="none" ids="748,747"]
+![Steve Bang Lee](/wp-content/uploads/2018/08/steve-bang-lee.jpg)
+
+![Thomas Hwang](/wp-content/uploads/2018/08/thomas-hwang.jpg)
 
 Steve blogged, [5 Predictions on the Future Asian American Church](https://www.bangblogs.org/new-blog/2018/8-predictions-on-the-future-of-asian-american-churches), prefacing his remarks with his observations about independent Asian American English-speaking churches —
 

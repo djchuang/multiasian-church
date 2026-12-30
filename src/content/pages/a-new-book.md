@@ -22,7 +22,7 @@ Asian Americans are the fastest growing racial/ethnic grouping in America, with 
 
 [Buy the Book](/book/)      [Get the eBook instantly](/ebook/)
 
-<iframe src="https://www.youtube.com/embed/XqKCyjl7QRI?rel=0&controls=0" width="853" height="480" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+https://www.youtube.com/watch?v=XqKCyjl7QRI
 
 ### foreword and more
 

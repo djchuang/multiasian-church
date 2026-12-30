@@ -2,7 +2,7 @@
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import book from "../data/book.json";
-import { formatDate, slugify } from "../lib/site";
+import { formatDate, slugify, urlOf } from "../lib/site";
 
 export async function getStaticPaths() {
   // Pages handled by their own templates
@@ -11,7 +11,7 @@ export async function getStaticPaths() {
   const posts = await getCollection("posts", (p) => !p.data.draft);
   const seen = new Set<string>();
   return [...pages.map((e) => ({ e, kind: "page" })), ...posts.map((e) => ({ e, kind: "post" }))].map(({ e, kind }) => {
-    const slug = e.data.permalink.replace(/^\/|\/$/g, "");
+    const slug = urlOf(e).replace(/^\/|\/$/g, "");
     if (seen.has(slug)) throw new Error(`Two entries use the URL /${slug}/`);
     seen.add(slug);
     return { params: { slug }, props: { entry: e, kind } };
@@ -42,8 +42,8 @@ const next = idx >= 0 ? find(book.chapters[idx + 1]) : undefined;
     <Content />
     {(prev || next) && (
       <nav class="chapter-nav" aria-label="Book chapters">
-        {prev ? <a rel="prev" href={prev.data.permalink}><small>Previous</small>{prev.data.title}</a> : <span />}
-        {next ? <a rel="next" href={next.data.permalink}><small>Next</small>{next.data.title}</a> : <span />}
+        {prev ? <a rel="prev" href={urlOf(prev)}><small>Previous</small>{prev.data.title}</a> : <span />}
+        {next ? <a rel="next" href={urlOf(next)}><small>Next</small>{next.data.title}</a> : <span />}
       </nav>
     )}
   </article>

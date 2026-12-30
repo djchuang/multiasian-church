@@ -87,7 +87,7 @@ a:hover { color: var(--orange); }
 .embed { margin: 1.5rem 0; }
 .embed iframe { width: 100%; border: 0; }
 .embed.video iframe { aspect-ratio: 16 / 9; height: auto; }
-.airtable-embed { border: 1px solid var(--rule) !important; }
+.embed.table iframe { border: 1px solid var(--rule); }
 
 .recent { padding-block: 2rem 3rem; }
 .recent h2 { font: 700 1.6rem/1.25 var(--sans); }

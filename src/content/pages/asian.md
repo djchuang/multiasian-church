@@ -10,7 +10,7 @@ order: 0
 
 This is a listing of ethnic Asian churches, with leadership that is primarily Asian language and/or Asian culture.
 
-<iframe class="airtable-embed" src="https://airtable.com/embed/shr0twgNYovKmXiIr?backgroundColor=yellow&amp;layout=card&amp;viewControls=on" frameborder="0" onmousewheel="" width="100%" height="533" style="background: transparent; border: 1px solid #ccc;"></iframe>
+https://airtable.com/embed/shr0twgNYovKmXiIr?backgroundColor=yellow&layout=card&viewControls=on
 
 [Add to this listing](https://airtable.com/shr3BQg8ZiAVf6lUC)
 
@@ -22,4 +22,4 @@ Broadly speaking, the dynamics of churches with an Asian cultural leadership is 
 
 Differences do not mean one is better or worse than the other kind, one is right and the other is wrong; different is just different. Having 2 listings acknowledges and respects the differences.
 
-</data/largest-korean-and-chinese-churches-in-north-america/>
+[Largest Korean and Chinese Churches in North America](/data/largest-korean-and-chinese-churches-in-north-america/)
