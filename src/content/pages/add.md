@@ -8,7 +8,4 @@ wpId: 711
 order: 0
 ---
 
-<script src="https://static.airtable.com/js/embed/embed_snippet_v1.js"></script>
-<iframe class="airtable-embed airtable-dynamic-height" src="https://airtable.com/embed/shrs2YLbeOelqtErA?backgroundColor=yellow" frameborder="0" onmousewheel="" width="100%" height="1356" style="background: transparent; border: 1px solid #ccc;"></iframe>
-
-*(if you're unable to see the form, go directly to [the submission form](https://airtable.com/shrs2YLbeOelqtErA))*
+Know a multi-Asian or next generation Asian American church that isn't in [the directory](/directory/)? Send it here. New churches are checked before they appear.

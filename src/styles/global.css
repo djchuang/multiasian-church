@@ -133,9 +133,27 @@ a:hover { color: var(--orange); }
 .church-list .site { font-weight: 700; }
 .directory button.button { border: 0; cursor: pointer; }
 
+/* Add a church form */
+.add-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.add-form [hidden], .add-page [hidden] { display: none; }
+.add-form label { display: block; }
+.add-form .wide { grid-column: 1 / -1; }
+.add-form label span { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+.add-form label small { font-weight: 400; color: var(--muted); }
+.add-form input, .add-form select, .add-form textarea {
+  display: block; width: 100%; min-height: 3rem; padding: 0.6rem 0.75rem; font: inherit;
+  color: var(--ink); background: var(--paper); border: 1px solid #767676; border-radius: 4px;
+}
+.add-form textarea { min-height: 6rem; resize: vertical; }
+.add-page button { border: 0; cursor: pointer; }
+.add-form button:disabled { opacity: 0.6; cursor: default; }
+.add-form p { margin: 0; }
+.add-form .trap { position: absolute; left: -999rem; }
+
 .site-footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-block: 2rem; font: 0.9rem/1.6 var(--sans); color: var(--muted); }
 
 @media (max-width: 40rem) {
+  .add-form { grid-template-columns: minmax(0, 1fr); }
   .finder-bar { flex-wrap: wrap; }
   .finder-bar label { flex-basis: 100%; border-right: 1px solid var(--rule); }
   .finder-bar label:first-child { border-radius: 6px 6px 0 0; border-bottom: 0; }

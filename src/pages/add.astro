@@ -1,0 +1,91 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { CANADA, US } from "../lib/directory";
+
+// Title and intro come from src/content/pages/add.md. The form sends to scripts/search-log.gs.
+const page = (await getEntry("pages", "add"))!;
+const { Content } = await render(page);
+const groups = [["United States", US], ["Canada", CANADA]] as const;
+---
+<Base title={page.data.title} description={page.data.excerpt} image={page.data.image}>
+  <article class="wrap prose add-page">
+    <header class="entry-header"><h1>{page.data.title}</h1></header>
+    <div id="intro"><Content /></div>
+    <noscript><p class="notice">This form needs JavaScript. You can <a href="/contact/">send the church by email</a> instead.</p></noscript>
+    <form class="add-form" id="add">
+      <label class="wide"><span>Church name</span><input name="name" required maxlength="100" /></label>
+      <label><span>City</span><input name="city" required maxlength="80" /></label>
+      <label><span>State or province</span>
+        <select name="state" required>
+          <option value="">Choose one</option>
+          {groups.map(([country, places]) => (
+            <optgroup label={country}>
+              {Object.entries(places).map(([code, name]) => <option value={code}>{name}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <label class="wide"><span>Website</span><input name="url" required maxlength="300" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="www.example.org" pattern={String.raw`\s*(https?://)?[^\s\/:@]+\.[^\s\/:@]+(/\S*)?\s*`} title="A web address, such as www.example.org" /></label>
+      <label><span>Pastor <small>(optional)</small></span><input name="pastor" maxlength="100" /></label>
+      <label><span>Year started <small>(optional)</small></span><input name="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="A four-digit year" /></label>
+      <label><span>Church phone <small>(optional, not published)</small></span><input name="phone" type="tel" maxlength="40" /></label>
+      <label><span>Church email <small>(optional, not published)</small></span><input name="email" type="email" maxlength="100" /></label>
+      <label class="wide"><span>Anything else <small>(optional, not published)</small></span><textarea name="note" maxlength="500"></textarea></label>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="trap" tabindex="-1" autocomplete="off" /></label>
+      <p class="wide"><button class="button" type="submit">Add this church</button></p>
+      <p class="wide notice" id="problem" role="alert" hidden></p>
+    </form>
+    <div id="done" tabindex="-1" hidden>
+      <p class="notice"><strong id="added"></strong> was sent. It will appear in the directory after it has been checked.</p>
+      <p><button class="button" type="button" id="another">Add another church</button> <a href="/directory/">Go to the directory</a></p>
+    </div>
+  </article>
+</Base>
+<script>
+  // Web app address of scripts/search-log.gs, the same one src/lib/search-log.ts uses
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZpD8yguJSNTtP7Sj7nd0MdYu1KNmQqKeyTjrnGlfr18MwZ2UAclxeMdE5fkwc5SbKpw/exec";
+  const PROBLEMS: Record<string, string> = {
+    missing: "Please check the church name, city, state and website, then try again.",
+    full: "The form has reached its limit for today. Please try again tomorrow.",
+  };
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const form = $<HTMLFormElement>("#add"), done = $("#done"), problem = $("#problem"), intro = $("#intro");
+  const button = form.querySelector("button")!;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    const church = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const picked = form.querySelector<HTMLOptionElement>("option:checked")!;
+    const country = (picked.parentElement as HTMLOptGroupElement).label;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    problem.hidden = true;
+    let answer = "";
+    try {
+      // A plain-text body needs no CORS preflight, which Apps Script can't answer
+      const res = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify({ type: "church", country, ...church }) });
+      answer = (await res.text()).trim();
+    } catch { /* shown below */ }
+    button.disabled = false;
+    button.textContent = "Add this church";
+    if (answer === "added") {
+      $("#added").textContent = church.name;
+      form.hidden = intro.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } else {
+      problem.textContent = PROBLEMS[answer] ?? "That didn’t go through. Please try again in a minute, or use the Contact page.";
+      problem.hidden = false;
+    }
+  });
+
+  $("#another").addEventListener("click", () => {
+    form.reset();
+    done.hidden = true;
+    form.hidden = intro.hidden = false;
+    (form.elements.namedItem("name") as HTMLInputElement).focus();
+  });
+</script>
