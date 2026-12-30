@@ -3,10 +3,21 @@ import { getEntry, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import SearchBar from "../components/SearchBar.astro";
 import churches from "../data/churches.json";
+import { normalize } from "../lib/normalize";
+import { churchPlace, type GeoFile } from "../lib/places";
+import { readFileSync } from "node:fs";
 
 // Title and text come from src/content/pages/directory.md; the list from src/data/churches.json.
 const page = (await getEntry("pages", "directory"))!;
 const { Content } = await render(page);
+const files: Record<string, GeoFile> = {};
+const at = churches.map((c) => {
+  const first = normalize(c.city)[0];
+  if (!first) return undefined;
+  const place = churchPlace(c, (files[first] ??= JSON.parse(readFileSync(`public/geo/${first}.json`, "utf8"))));
+  if (!place) console.warn(`No location for ${c.city}, ${c.state} (${c.name}): distance searches skip it. Add it to src/data/extra-places.json.`);
+  return place && `${place.lat},${place.lon}`;
+});
 const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 ---
 <Base title={page.data.title} description={page.data.excerpt} image={page.data.image}>
@@ -21,26 +32,32 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
       <a id="clear" href="/directory/" hidden>Clear search</a>
     </div>
     <ul class="church-list" id="churches">
-      {churches.map((c) => (
-        <li>
+      {churches.map((c, i) => (
+        <li data-at={at[i]}>
           <h2>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</h2>
-          <p class="place">{c.city}, {c.state}</p>
+          <p class="place">{c.city}, {c.state}<span class="miles"></span></p>
           {(c.pastor || c.year) && <p>{[c.pastor && `Pastor: ${c.pastor}`, c.year && (c.year.endsWith("?") ? `Est. around ${c.year.slice(0, 4)}` : `Est. ${c.year}`)].filter(Boolean).join(" · ")}</p>}
           {c.url && <p class="site"><a href={c.url} target="_blank" rel="noopener">{host(c.url)}</a></p>}
         </li>
       ))}
     </ul>
-    <p id="none" class="notice" hidden>No churches match that search. Try fewer words, a nearby city, or a state. ZIP codes don’t work here.</p>
+    <p id="none" class="notice" hidden>No churches match that search. Try fewer words, or a city, ZIP code or state.</p>
     <button type="button" class="button" id="more" hidden>Show more churches</button>
-    <div class="prose"><Content /></div>
+    <div class="prose">
+      <Content />
+      <p class="credit">Distances are measured between city centers. Location data: <a href="https://www.geonames.org/">GeoNames</a>.</p>
+    </div>
   </div>
 </Base>
 <script>
   import data from "../data/churches.json";
   import { areaAround, keywordScore, locationTest } from "../lib/directory";
+  import { findPlace, milesBetween, type GeoFile, type Place } from "../lib/places";
   import { logSearch, sourceOfVisit, type SearchSource } from "../lib/search-log";
 
   const PAGE = 30;
+  const RADII = [25, 50, 100]; // miles: look wider while fewer than 5 churches turn up
+  const CLOSEST = 10; // how many to list when none are within the widest
   const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
   const form = $<HTMLFormElement>(".finder-bar");
   const find = form.elements.namedItem("find") as HTMLInputElement;
@@ -49,7 +66,12 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
   const widen = $<HTMLAnchorElement>("#widen"), clear = $("#clear");
   // The list is built from the same file in the same order, so positions line up
   const rows = [...list.children] as HTMLElement[];
+  const spots = rows.map((row) => {
+    const [lat, lon] = (row.dataset.at ?? "").split(",").map(Number);
+    return row.dataset.at ? { lat, lon } : undefined;
+  });
   let found: number[] = [];
+  let total = 0; // for the search log: matches, or with a place, matches nearby
   let shown = PAGE;
 
   const link = (f: string, n: string) => {
@@ -64,16 +86,62 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     more.hidden = found.length <= shown;
   }
 
-  function search() {
+  const files: Record<string, Promise<GeoFile>> = {};
+  const load = (first: string) => (files[first] ??= fetch(`/geo/${first}.json`).then((r) => {
+    if (!r.ok) throw new Error(`${r.status}`);
+    return r.json();
+  }).catch((e) => {
+    delete files[first]; // try again next time
+    throw e;
+  }));
+
+  let latest = 0;
+  async function search() {
+    const turn = ++latest;
     const f = find.value.trim(), n = near.value.trim();
+    // Without the location data, fall back to matching the city's name
+    const place = n ? await findPlace(n, data, load).catch(() => undefined) : undefined;
+    if (turn !== latest) return; // a newer search has started
+    rows.forEach((row) => { row.querySelector(".miles")!.textContent = ""; });
+    if (place) showNearest(f, place);
+    else showMatches(f, n);
+    shown = PAGE;
+    draw();
+    none.hidden = found.length > 0;
+    clear.hidden = !f && !n;
+  }
+
+  const churches = (n: number) => `${n} ${n === 1 ? "church" : "churches"}`;
+
+  function showNearest(f: string, place: Place) {
+    const ranked = data
+      .map((c, i) => ({ i, score: spots[i] ? keywordScore(f, c) : 0, miles: spots[i] ? milesBetween(place, spots[i]) : 0 }))
+      .filter((r) => r.score)
+      .sort((a, b) => a.miles - b.miles || b.score - a.score || a.i - b.i);
+    const within = (radius: number) => ranked.filter((r) => r.miles <= radius);
+    // A name search is happy with one match nearby
+    const enough = RADII.find((r) => within(r).length >= (f ? 1 : 5));
+    const widest = within(RADII.at(-1)!).length;
+    const radius = enough ?? RADII.find((r) => within(r).length === widest)!;
+    const listed = widest ? within(radius) : ranked.slice(0, CLOSEST);
+    found = listed.map((r) => r.i);
+    total = within(RADII[0]).length;
+    for (const { i, miles } of listed) {
+      if (miles >= 1) rows[i].querySelector(".miles")!.textContent = ` · about ${Math.round(miles).toLocaleString("en-US")} mi`;
+    }
+    const words = f ? ` for “${f}”` : "";
+    count.textContent = widest || !found.length
+      ? `${churches(found.length)}${words} within ${radius} miles of ${place.label}`
+      : `${found.length === 1 ? "The closest church" : `The ${found.length} closest churches`}${words} to ${place.label}`;
+    widen.hidden = true;
+  }
+
+  function showMatches(f: string, n: string) {
     const isNear = locationTest(n);
     const scored = data.map((c, i) => ({ i, score: isNear(c) ? keywordScore(f, c) : 0 })).filter((r) => r.score);
     found = scored.sort((a, b) => b.score - a.score || a.i - b.i).map((r) => r.i);
-    shown = PAGE;
-    draw();
-    count.textContent = `${found.length} ${found.length === 1 ? "church" : "churches"}${f ? ` for “${f}”` : ""}${n ? ` in “${n}”` : ""}`;
-    none.hidden = found.length > 0;
-    clear.hidden = !f && !n;
+    total = found.length;
+    count.textContent = `${churches(found.length)}${f ? ` for “${f}”` : ""}${n ? ` in “${n}”` : ""}`;
     const area = n ? areaAround(data.filter(isNear), data) : undefined;
     widen.hidden = !area;
     if (area) {
@@ -82,11 +150,11 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     }
   }
 
-  function readUrl() {
+  async function readUrl() {
     const params = new URLSearchParams(location.search);
     find.value = params.get("find") ?? "";
     near.value = params.get("near") ?? "";
-    search();
+    await search();
   }
 
   // Results update while typing, so a search is logged once typing stops, on submit, or on leaving the page
@@ -94,7 +162,7 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
   function log(from: SearchSource) {
     clearTimeout(settle);
     settle = undefined;
-    logSearch({ find: find.value.trim(), near: near.value.trim(), results: found.length, from });
+    logSearch({ find: find.value.trim(), near: near.value.trim(), results: total, from });
   }
 
   let timer: number | undefined;
@@ -104,14 +172,16 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     clearTimeout(settle);
     settle = window.setTimeout(() => log("directory"), 3000);
   });
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearTimeout(timer);
-    search();
-    log("directory");
+    clearTimeout(settle);
+    settle = undefined;
     const url = link(find.value.trim(), near.value.trim());
     if (url !== location.pathname + location.search) history.pushState(null, "", url);
     (document.activeElement as HTMLElement | null)?.blur(); // closes the phone keyboard
+    await search();
+    log("directory");
   });
   more.addEventListener("click", () => {
     const next = shown;
@@ -121,10 +191,7 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
   });
   window.addEventListener("popstate", readUrl);
   window.addEventListener("pagehide", () => {
-    if (!settle) return;
-    search();
-    log("directory");
+    if (settle) log("directory");
   });
-  readUrl();
-  log(sourceOfVisit());
+  readUrl().then(() => log(sourceOfVisit()));
 </script>

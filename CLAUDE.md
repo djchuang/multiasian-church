@@ -14,6 +14,7 @@ Static site built with Astro 5, hosted on Cloudflare Pages. Every push to `main`
 - `src/components/SearchBar.astro` – the Find / Near bar on the home page and /directory/.
 - `src/data/churches.json` – the directory list. `.github/workflows/import-churches.yml` rebuilds it from the church spreadsheet every day with `scripts/import-churches.py`, so edit the sheet, not this file. Pastor (found), Phone, Email, Flag and Source / Notes must stay out, since this repo is public.
 - `src/data/areas.json` – named areas for the location box (Bay Area, Orange County). Add new California, New York and New Jersey cities here.
+- `src/lib/places.ts` – finds a typed city or ZIP code so the directory can list churches by distance. Its data is in `public/geo/`, written by `scripts/build-places.mjs`; don't edit by hand. If a build warns "No location for" a church's city, add the city to `src/data/extra-places.json`.
 - `src/styles/global.css` – all styling. Colors and fonts are tokens at the top of the file; keep the dark mode block in sync.
 - `src/layouts/Base.astro` – head, header, footer. `src/components/Header.astro` – menu.
 - `public/_redirects` – Cloudflare Pages redirects (short links like /book/, /kindle/).

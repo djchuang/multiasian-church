@@ -8,7 +8,7 @@ const places = [...areaNames, "Canada", ...[...new Set(churches.map((c) => state
 ---
 <form class="finder-bar" role="search" action="/directory/" method="get">
   <label><span>Find</span><input type="search" name="find" placeholder="church name or pastor" autocomplete="off" enterkeyhint="search" /></label>
-  <label><span>Near</span><input type="search" name="near" placeholder="city, state, or Canada" autocomplete="off" list="places" enterkeyhint="search" /></label>
+  <label><span>Near</span><input type="search" name="near" placeholder="city, ZIP code, or state" autocomplete="off" list="places" enterkeyhint="search" /></label>
   <button type="submit" aria-label="Search">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
   </button>

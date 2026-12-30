@@ -1,6 +1,6 @@
 // Records what people search for on /directory/ in the "search log" tab of the church spreadsheet.
 // Only the search, the number of results and where it was made are sent; the script adds the time.
-import { normalize } from "./directory";
+import { normalize } from "./normalize";
 import { ENDPOINT } from "./sheet-script";
 
 export type SearchSource = "home page" | "directory" | "link";
