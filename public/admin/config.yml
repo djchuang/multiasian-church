@@ -1,0 +1,139 @@
+# Sveltia CMS settings for https://multiasian.church/admin/
+# Docs: https://sveltiacms.app/docs
+# Church listings are not here on purpose: they come from the church spreadsheet.
+
+backend:
+  name: github
+  repo: djchuang/multiasian-church
+  branch: main
+  auth_methods: [token]
+
+site_url: https://multiasian.church
+media_folder: public/wp-content/uploads
+public_folder: /wp-content/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    quote: double
+
+collections:
+  - name: posts
+    label: Posts and chapters
+    label_singular: Post
+    folder: src/content/posts
+    slug: "{{title}}"
+    sortable_fields: { fields: [date, title], default: { field: date, direction: descending } }
+    view_filters:
+      - { label: Published, field: draft, pattern: false }
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: false
+        hint: On keeps this off the site. Turn it off and save to publish.
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
+      - name: categories
+        label: Categories
+        widget: select
+        multiple: true
+        required: false
+        default: [Blog]
+        options: [Blog, Articles, Back Story, Book Preview, Chapters - Draft]
+      - { name: tags, label: Tags, widget: list, required: false }
+      - name: excerpt
+        label: Summary
+        widget: text
+        required: false
+        hint: Shown in search results and link previews.
+      - { name: image, label: Preview image, widget: image, required: false, hint: Shown when the page is shared. }
+      - &permalink
+        name: permalink
+        label: Web address
+        widget: string
+        required: false
+        pattern: ['^/([a-z0-9._-]+/)*$', "Start and end with a slash, such as /my-new-post/"]
+        hint: Leave this empty on something new and the address comes from the title. Don't change it on something already published, or old links will break.
+      - &body
+        name: body
+        label: Text
+        widget: richtext
+        required: false
+        editor_components: [image, table, hr, code-block]
+        captioned_images: false
+        hint: To add a video, paste its YouTube address on a line by itself.
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: src/content/pages
+    slug: "{{title}}"
+    sortable_fields: { fields: [title] }
+    view_filters:
+      - { label: Published, field: draft, pattern: false }
+      - { label: Drafts, field: draft, pattern: true }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        required: false
+        hint: On keeps this off the site. Turn it off and save to publish.
+      - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DDTHH:mm:ss" }
+      - { name: excerpt, label: Summary, widget: text, required: false, hint: Shown in search results and link previews. }
+      - { name: image, label: Preview image, widget: image, required: false, hint: Shown when the page is shared. }
+      - *permalink
+      - *body
+
+singletons:
+  - name: site
+    label: Home page headings and footer
+    file: src/data/site.json
+    fields:
+      - { name: homeHeading, label: Home page heading, widget: string }
+      - { name: searchHeading, label: Heading above the church search, widget: string }
+      - { name: tagline, label: Tagline, widget: string, hint: Used in the browser tab and search results. }
+      - { name: footer, label: Footer text, widget: string }
+  - name: nav
+    label: Menu
+    file: src/data/nav.json
+    fields:
+      - name: items
+        label: Menu items
+        label_singular: Menu item
+        widget: list
+        summary: "{{label}}"
+        fields:
+          - { name: label, label: Label, widget: string }
+          - { name: href, label: Address, widget: string }
+          - name: children
+            label: Items under this one
+            label_singular: Item
+            widget: list
+            required: false
+            summary: "{{label}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: href, label: Address, widget: string }
+  - name: book
+    label: Book chapter order
+    file: src/data/book.json
+    fields:
+      - { name: title, label: Book title, widget: string }
+      - { name: subtitle, label: Subtitle, widget: string }
+      - name: chapters
+        label: Chapters in reading order
+        widget: relation
+        collection: posts
+        multiple: true
+        value_field: "{{slug}}"
+        display_fields: [title]
+        hint: Sets the Previous and Next links at the end of each chapter.

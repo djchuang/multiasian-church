@@ -9,9 +9,9 @@ const isCurrent = (href: string) => href !== "/" && path.startsWith(href);
     <a class="wordmark" href="/">MultiAsian<span>.Church</span></a>
     <nav aria-label="Main">
       <ul>
-        {nav.map((item) => (
+        {nav.items.map((item) => (
           <li>
-            {item.children.length ? (
+            {item.children?.length ? (
               <details>
                 <summary class={isCurrent(item.href) ? "current" : ""}>{item.label}</summary>
                 <ul>

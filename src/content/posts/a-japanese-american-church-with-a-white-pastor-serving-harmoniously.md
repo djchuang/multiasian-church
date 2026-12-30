@@ -11,7 +11,7 @@ excerpt: "What is it like for a Caucasian to pastor and minister in an Asian Ame
 
 What is it like for a Caucasian to pastor and minister in an Asian American church? Pastor Matty Blevins shares all in this conversation with DJ Chuang. Well, not everything, but some things he's learned along the way, since he's only been in a non-white church context for a year and a half.
 
-<div class="embed video"><iframe src="https://www.youtube-nocookie.com/embed/5pkT060uR5w" title="YouTube video" loading="lazy" allowfullscreen></iframe></div>
+https://www.youtube.com/watch?v=5pkT060uR5w
 
 ### About Matty Blevins
 

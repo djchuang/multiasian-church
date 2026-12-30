@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { readFileSync } from "node:fs";
+import remarkEmbeds from "./src/plugins/remark-embeds.mjs";
 
 // Redirects live in public/_redirects (one rule per line: source destination status).
 // Cloudflare Pages reads that file directly. For hosts that can't (GitHub Pages),
@@ -18,5 +19,6 @@ export default defineConfig({
   trailingSlash: "always",
   build: { format: "directory" },
   redirects,
+  markdown: { remarkPlugins: [remarkEmbeds] },
   integrations: [sitemap({ filter: (page) => !Object.keys(redirects).some((r) => page === `https://multiasian.church${r}/`) })],
 });

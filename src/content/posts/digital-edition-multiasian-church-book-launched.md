@@ -11,7 +11,7 @@ tags: ["ebook"]
 
 This **MultiAsian.Church** book was first launched as a digital edition (also known as an eBook) at the [Thirty.Network](http://thirty.network) pre-conference session on October 4, 2016. Author DJ Chuang was interviewed by Angela Lee before an enthusiastic audience. [Watch the video](https://www.facebook.com/multiasian.church/videos/790022154433871/).
 
-<iframe style="border: none; overflow: hidden;" src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Fmultiasian.church%2Fvideos%2Fvb.346177438818347%2F790022154433871%2F%3Ftype%3D3&amp;show_text=0&amp;width=560" width="560" height="315" frameborder="0" scrolling="no" allowfullscreen="allowfullscreen"></iframe>
+https://www.facebook.com/multiasian.church/videos/vb.346177438818347/790022154433871/
 
 As the book sales have gotten underway, there is a growing amount of interest from many parts of the country. We eagerly await the conversations on the social chatter about the book's content.
 

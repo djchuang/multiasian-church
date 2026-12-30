@@ -9,5 +9,3 @@ order: 0
 ---
 
 You can subscribe to updates from MultiAsian.Church and get convenient delivery of news, articles, and interviews for free in your email inbox.
-
-[mc4wp_form id="94"]

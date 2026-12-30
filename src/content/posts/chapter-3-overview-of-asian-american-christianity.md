@@ -26,7 +26,7 @@ Furthermore, the Pew Center report compared and contrasted the receptivity of Ch
 
 Let’s visualize these numbers as a side-by-side comparison of the Christian population in the Asian country of origin versus in the United States for the top 6 Asian American ethnic groups:
 
-<insert chart here>
+<!-- insert chart here -->
 
 Notice the phenomena for almost every Asian ethnic group to have a much higher percentage of Christians in America than in their corresponding Asian country of origin.
 
@@ -50,7 +50,7 @@ As Christians come to faith, they also come together and organize into churches.
 
 Through my informal research, here are the [estimated numbers of Asian American churches](/data/number-of-churches/ ):
 
-<insert updated chart here>
+<!-- insert updated chart here -->
 
 This estimate of 7,854 Asian American ethnic churches includes over 4,200 Korean and over 1,600 Chinese churches. While exact numbers of Asian American churches, (or even American churches for that matter,) are difficult to obtain, having estimates does provide some data for strategizing ministry.
 

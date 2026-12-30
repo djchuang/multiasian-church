@@ -74,7 +74,7 @@ This is the power of the Gospel on full display for the world to see. The multie
 
 If the multiethnic church is the biblical mandate, then why are there so many Bible-teaching churches not multiethnic and racially diverse? According to this quote attributed to Martin Luther King, Jr., “Eleven o'clock on Sunday morning is the most segregated hour of America.”
 
-Indeed, years after the Civil Rights movement of the 1960s, the American church is still largely segregated. Sociologists define a church as being multiethnic when the congregation has at least 20% diversity. The 2012 National Congregations Study results show that 20% attend churches where no single racial or ethnic group makes up at least 80% of the congregation. <cf. Many U.S. congregations are still racially segregated, but things are changing, Pew Research, December 2014, http://www.pewresearch.org/fact-tank/2014/12/08/many-u-s-congregations-are-still-racially-segregated-but-things-are-changing-2/>
+Indeed, years after the Civil Rights movement of the 1960s, the American church is still largely segregated. Sociologists define a church as being multiethnic when the congregation has at least 20% diversity. The 2012 National Congregations Study results show that 20% attend churches where no single racial or ethnic group makes up at least 80% of the congregation. (cf. Many U.S. congregations are still racially segregated, but things are changing, Pew Research, December 2014, http://www.pewresearch.org/fact-tank/2014/12/08/many-u-s-congregations-are-still-racially-segregated-but-things-are-changing-2/)
 
 To be fair, legitimately, a local church could be monocultural because the demographics of its locality is not diverse, or due to language limitations of an ethnic church for immigrants. But in an increasingly diversified America, that is a shrinking reality in almost every state in the United States.
 
@@ -96,21 +96,21 @@ Because the Bible has 4 Gospels of Jesus Christ, we get four different perspecti
 
 No one would say that we need only one of the Gospels, right? We need the entire Bible, all of the Gospels, the Old Testament and the New Testament, because it is so valuable for our whole lives. As it is written in 2 Timothy 3:16-17 (ESV): All Scripture is breathed out by God and profitable for teaching, for reproof, for correction, and for training in righteousness, that the man of God may be complete, equipped for every good work.
 
-Pastor Tim Keller explained so well the importance of contextualization in his book, Preaching: Communicating Faith in an Age of Skepticism: “The moment you open your mouth, many things—your cadence, accent, vocabulary, illustrations and ways of reasoning, and the way you express emotions—make you culturally more accessible to some people and force others to stretch and work harder to understand or even pay attention to you. No one can present a culture-free formulation of biblical truth.” <page 102>
+Pastor Tim Keller explained so well the importance of contextualization in his book, Preaching: Communicating Faith in an Age of Skepticism: “The moment you open your mouth, many things—your cadence, accent, vocabulary, illustrations and ways of reasoning, and the way you express emotions—make you culturally more accessible to some people and force others to stretch and work harder to understand or even pay attention to you. No one can present a culture-free formulation of biblical truth.” (page 102)
 
 Pastor Tim Keller has also become rather active on Twitter [in recent years](https://twitter.com/timkellernyc/status/316280392372064256); this short curated list of tweets further expands on the necessity of contextualization:
 
-Everyone contextualizes — but few think much about how they are doing it. <<https://twitter.com/timkellernyc/status/697895952590491648>>
+Everyone contextualizes — but few think much about how they are doing it. (<https://twitter.com/timkellernyc/status/697895952590491648>)
 
-When you open your mouth and speak in English you are making the gospel hearable to some and not others. That's contextualization <<https://twitter.com/timkellernyc/status/698505638540922880>>
+When you open your mouth and speak in English you are making the gospel hearable to some and not others. That's contextualization (<https://twitter.com/timkellernyc/status/698505638540922880>)
 
-Contextualization is giving people the answers the gospel gives to the questions they have. <<https://twitter.com/timkellernyc/status/680010233201180672>>
+Contextualization is giving people the answers the gospel gives to the questions they have. (<https://twitter.com/timkellernyc/status/680010233201180672>)
 
-Sound contextualization shows people how the plotlines of the stories of their lives can only find a happy ending in Christ. <<https://twitter.com/timkellernyc/status/599605297834020864>>
+Sound contextualization shows people how the plotlines of the stories of their lives can only find a happy ending in Christ. (<https://twitter.com/timkellernyc/status/599605297834020864>)
 
-"One of the biggest barriers to effective contextualization is the invisibility of our own cultural assumptions."@timkellernyc #CenterChurch <<https://twitter.com/M_Breezy215/status/358802937948020736>>
+"One of the biggest barriers to effective contextualization is the invisibility of our own cultural assumptions."@timkellernyc #CenterChurch (<https://twitter.com/M_Breezy215/status/358802937948020736>)
 
-"We adapt and contextualize in order to speak the truth in love, to both care and to confront." -@timkellernyc #preaching <<https://twitter.com/dalehuntington/status/628946705551994884>>
+"We adapt and contextualize in order to speak the truth in love, to both care and to confront." -@timkellernyc #preaching (<https://twitter.com/dalehuntington/status/628946705551994884>)
 
 "To reach people we must appreciate and adapt to their culture, but we must also challenge and confront it" @timkellernyc #Contextualization <https://twitter.com/MichelGaleano/status/708326915233288193>
 

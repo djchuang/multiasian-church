@@ -164,7 +164,7 @@ def main(xml_path):
     for e in top:
         e["children"] = [{"label": c["label"], "href": c["href"]} for c in children.get(e.pop("id"), [])]
     (ROOT / "src/data").mkdir(parents=True, exist_ok=True)
-    (ROOT / "src/data/nav.json").write_text(json.dumps(top, indent=2, ensure_ascii=False) + "\n")
+    (ROOT / "src/data/nav.json").write_text(json.dumps({"items": top}, indent=2, ensure_ascii=False) + "\n")
     (ROOT / "scripts/image-urls.txt").write_text("\n".join(sorted(u.replace("http://", "https://") for u in image_urls)) + "\n")
     print(counts, f"{len(image_urls)} image URLs")
 

@@ -54,7 +54,7 @@ Since 2010, Asian Americans ar the fastest growing racial group in the United St
 
 How about a sports analogy? The seating capacity of Yankee Stadium is just under 50,000. A full season of major league baseball is 81 games at home. Take the total season’s attendance in a sold-out Yankee Stadium and multiply that 5. That would be 20 million people.
 
-<insert updated chart here>
+<!-- insert updated chart here -->
 
 By 2050, the Asian American population is projected to exceed 40.6 million. Proportionally, Asian Americans currently make up about 5% of the US population, and that will almost double to 9% by 2050. On the whole, the American population is projected by 2042 to be multi-ethnically diverse with no racial majority.
 
@@ -78,7 +78,7 @@ Now let’s take a look at where Asian Americans live.
 
 This chart below illustrates the proportions of where Asian Americans live in four U.S. regions.
 
-<insert chart here>
+<!-- insert chart here -->
 
 The largest percentage of Asian Americans (47%) live in the western U.S. states, with the highest concentration in California and Hawaii. But that also means that 53% of Asian Americans live outside of the West, with 11% in the Midwest, 20% in the Northeast, and 21% in the South. When considering where Asian Americans live in order to ministry, do not focus only on the West Coast but see the entire dispersion of the Asian American population.
 
@@ -86,7 +86,7 @@ Pew Research Center also noted: [Residential settlement patterns vary greatly am
 
 In each of the U.S. states, English is the most spoken language and Spanish is the second most spoken in almost all states. But notice how many states have an Asian language as the third most spoken language, as illustrated in this chart of most commonly spoken languages in these (from [Tagalog in California, Cherokee in Arkansas: What language does your state speak?](http://www.slate.com/articles/arts/culturebox/2014/05/language_map_what_s_the_most_popular_language_in_your_state.html) by Ben Blatt, in Slate, May 2014):
 
-<insert Slate chart here>
+<!-- insert Slate chart here -->
 
 Did you know that Vietnamese is the third most spoken language in Washington, Texas, Oklahoma, and Nebraska? And, Korean is the third most spoken language in Georgia and Virginia? See the large Chinese-speaking population in New York? There’s a large Hmong-speaking population in Minnesota. And, there are large populations of Tagalog-speaking Filipinos in California, Nevada, and Hawaii.
 

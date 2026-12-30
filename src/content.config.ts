@@ -5,7 +5,7 @@ const shared = {
   title: z.string(),
   date: z.coerce.date(),
   updated: z.string().optional(),
-  permalink: z.string(),
+  permalink: z.string().optional(),
   draft: z.boolean().default(false),
   wpId: z.number().optional(),
   excerpt: z.string().optional(),
