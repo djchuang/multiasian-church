@@ -14,8 +14,8 @@
     }
   },
   {
-    "name": "Orange County, CA",
-    "aliases": ["Orange County", "OC"],
+    "name": "Orange County",
+    "aliases": ["Orange County, CA", "OC"],
     "cities": {
       "CA": ["Anaheim", "Brea", "Buena Park", "Costa Mesa", "Fountain Valley", "Fullerton", "Garden Grove", "Irvine", "Mission Viejo", "Orange", "Orange County", "Santa Ana", "Tustin", "Westminster", "Yorba Linda"]
     }
