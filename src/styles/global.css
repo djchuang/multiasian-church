@@ -130,7 +130,6 @@ a:hover { color: var(--orange); }
 .church-list h2 { font: 700 1.15rem/1.3 var(--sans); margin: 0 0 0.15rem; }
 .church-list p { margin: 0; color: var(--muted); }
 .church-list .place { color: var(--ink); }
-.church-list .site { font-weight: 700; }
 .directory button.button { border: 0; cursor: pointer; }
 
 /* Add a church and contact forms */

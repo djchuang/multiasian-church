@@ -23,10 +23,10 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     <ul class="church-list" id="churches">
       {churches.map((c) => (
         <li>
-          <h2>{c.url ? <a href={c.url}>{c.name}</a> : c.name}</h2>
+          <h2>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</h2>
           <p class="place">{c.city}, {c.state}</p>
           {(c.pastor || c.year) && <p>{[c.pastor && `Pastor: ${c.pastor}`, c.year && (c.year.endsWith("?") ? `Est. around ${c.year.slice(0, 4)}` : `Est. ${c.year}`)].filter(Boolean).join(" · ")}</p>}
-          {c.url && <p class="site"><a href={c.url}>{host(c.url)}</a></p>}
+          {c.url && <p class="site"><a href={c.url} target="_blank" rel="noopener">{host(c.url)}</a></p>}
         </li>
       ))}
     </ul>
