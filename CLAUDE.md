@@ -8,7 +8,7 @@ Static site built with Astro 5, hosted on Cloudflare Pages. Every push to `main`
 - `draft: true` in front matter keeps an entry out of the build.
 - `src/data/nav.json` – main menu. `src/data/book.json` – chapter order for the home page contents list and previous/next links.
 - `src/pages/directory.astro` – church directory at /directory/. Its text is in `src/content/pages/directory.md`, search rules in `src/lib/directory.ts`.
-- `src/data/churches.json` – the directory list. Generated from the church spreadsheet by `scripts/import-churches.py` (usage at the top of that file); don't edit by hand. Phone, email and the sheet's internal notes stay out, since this repo is public.
+- `src/data/churches.json` – the directory list. `.github/workflows/import-churches.yml` rebuilds it from the church spreadsheet every day with `scripts/import-churches.py`, so edit the sheet, not this file. Pastor (found), Phone, Email, Flag and Source / Notes must stay out, since this repo is public.
 - `src/data/areas.json` – named areas for the location box (Bay Area, Orange County). Add new California, New York and New Jersey cities here.
 - `src/styles/global.css` – all styling. Colors and fonts are tokens at the top of the file; keep the dark mode block in sync.
 - `src/layouts/Base.astro` – head, header, footer. `src/components/Header.astro` – menu.

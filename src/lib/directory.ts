@@ -1,7 +1,7 @@
 // Search rules for /directory/. Used at build time and in the browser.
 import areas from "../data/areas.json";
 
-export interface Church { name: string; city: string; state: string; url: string; year: string; pastor: string; }
+export interface Church { name: string; city: string; state: string; url: string; year: string; region: string; pastor: string; }
 
 const US: Record<string, string> = {
   AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut",
@@ -69,12 +69,12 @@ export function locationTest(query: string): (c: Church) => boolean {
   };
 }
 
-/** 0 = no match; higher = better. Every word must start a word in the name, pastor, place or web address. */
+/** 0 = no match; higher = better. Every word must start a word in the name, pastor, region, place or web address. */
 export function keywordScore(query: string, c: Church): number {
   const tokens = words(query);
   if (!tokens.length) return 1;
   const name = words(c.name);
-  const all = [...name, ...words(`${c.pastor} ${c.city} ${stateName(c.state)} ${c.state}`), ...words(c.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\./g, " "))];
+  const all = [...name, ...words(`${c.pastor} ${c.region} ${c.city} ${stateName(c.state)} ${c.state}`), ...words(c.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\./g, " "))];
   // "new life" also finds "NewLife"
   if (tokens.length > 1 && startsAWord(name, tokens.join(""))) return 2;
   if (!tokens.every((t) => startsAWord(all, t))) return 0;
