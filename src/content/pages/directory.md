@@ -1,12 +1,13 @@
 ---
 title: "Directory of MultiAsian Churches"
-date: "2023-01-23T14:56:00Z"
-updated: "2023-01-23T13:00:59"
-permalink: "/directory/"
 draft: false
-wpId: 122
-order: 0
+date: "2026-12-30T13:42:00"
+excerpt: "Directory listing of multiethnic churches with Asian Americans, where a whole person is formed by Christian faith"
 image: "/wp-content/uploads/2020/01/multiasian-church-chart-2020-01.png"
+permalink: "/directory/"
+order: 0
+updated: "2023-01-23T13:00:59"
+wpId: 122
 ---
 
 ### About this list
@@ -15,7 +16,7 @@ This list of multiethnic churches have Asian American pastors and/or many Asian 
 
 See the churches in [California](/directory/?near=California), in [greater NYC](/directory/?near=Greater+New+York+City), or in [Canada](/directory/?near=Canada).
 
-**[Please add to this directory](/add/) and help keep it up-to-date.**
+**[Please add to this directory](/add/)** **and help keep it updated.**
 
 ### List of ethnic Asian churches
 
