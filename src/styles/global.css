@@ -104,9 +104,38 @@ a:hover { color: var(--orange); }
 .home-content > p:has(img) { float: left; max-width: 40%; margin: 0 2rem 1rem 0; }
 .home-content h2, .home-content h3, .home-content hr { clear: both; }
 
+/* Church directory: search bar and list */
+.finder { background: var(--mist); border-bottom: 1px solid var(--rule); padding-block: 1.25rem; }
+.finder-bar { display: flex; }
+.finder-bar label {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.75rem; padding-left: 1rem;
+  background: var(--paper); border: 1px solid var(--rule); border-right: 0; cursor: text;
+}
+.finder-bar label:first-child { border-radius: 6px 0 0 6px; }
+.finder-bar label:focus-within { box-shadow: inset 0 0 0 2px var(--orange); }
+.finder-bar span { font-weight: 700; }
+.finder-bar input { flex: 1; min-width: 0; height: 3.25rem; padding: 0 0.75rem 0 0; border: 0; background: none; color: var(--ink); font: inherit; outline: 0; }
+.finder-bar input::placeholder { color: var(--muted); opacity: 1; }
+.finder-bar button { flex: none; width: 4rem; display: grid; place-items: center; border: 0; border-radius: 0 6px 6px 0; background: var(--button); color: var(--paper); cursor: pointer; }
+.finder-bar button:hover { background: var(--ink); }
+.directory h1 { color: var(--orange); font: 800 clamp(1.7rem, 3.5vw, 2.4rem)/1.12 var(--sans); letter-spacing: -0.02em; margin: 2rem 0 0.5rem; }
+.directory [hidden] { display: none; }
+.directory-status { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 1rem; }
+.directory-status p { margin: 0; color: var(--muted); }
+.church-list { list-style: none; margin: 1rem 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); column-gap: 2.5rem; }
+.church-list li { padding: 1rem 0; border-top: 1px solid var(--rule); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.church-list h2 { font: 700 1.15rem/1.3 var(--sans); margin: 0 0 0.15rem; }
+.church-list p { margin: 0; color: var(--muted); }
+.church-list .place { color: var(--ink); }
+.directory button.button { border: 0; cursor: pointer; }
+
 .site-footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-block: 2rem; font: 0.9rem/1.6 var(--sans); color: var(--muted); }
 
 @media (max-width: 40rem) {
+  .finder-bar { flex-wrap: wrap; }
+  .finder-bar label { flex-basis: 100%; border-right: 1px solid var(--rule); }
+  .finder-bar label:first-child { border-radius: 6px 6px 0 0; border-bottom: 0; }
+  .finder-bar button { width: 100%; height: 3rem; border-radius: 0 0 6px 6px; }
   body { font-size: 1.0625rem; }
   .home-content > p:has(img) { float: none; max-width: 100%; margin: 0 0 1rem; }
 }

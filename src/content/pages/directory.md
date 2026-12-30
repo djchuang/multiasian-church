@@ -9,11 +9,11 @@ order: 0
 image: "/wp-content/uploads/2020/01/multiasian-church-chart-2020-01.png"
 ---
 
-<iframe class="airtable-embed" src="https://airtable.com/embed/shrPmzRnP5072tZgH?backgroundColor=yellow&amp;viewControls=on" frameborder="0" onmousewheel="" width="100%" height="533" style="background: transparent; border: 1px solid #ccc;"></iframe>
+### About this list
 
 This list of multiethnic churches have Asian American pastors and/or many Asian Americans in its congregations. These include mostly English-speaking Asian American churches that are reaching non-Asians through creative outreach and biblical teaching.
 
-View this list sorted & filtered [by state](https://airtable.com/shrULn1l5TwF29Mw0/tblq7H7wB4p7E8U60), in [California](https://airtable.com/shrc4yNmwBXmDohe1), in [greater NYC](https://airtable.com/shrMzEwtSMlp2tIak), or in [Canada](https://airtable.com/shrXUiIVqbuWABDpM).
+See the churches in [California](/directory/?near=California), in [greater NYC](/directory/?near=Greater+New+York+City), or in [Canada](/directory/?near=Canada).
 
 **[Please add to this directory](/add/) and help keep it up-to-date.**
 
