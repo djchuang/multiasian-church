@@ -38,6 +38,7 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
 <script>
   import data from "../data/churches.json";
   import { areaAround, keywordScore, locationTest } from "../lib/directory";
+  import { logSearch, sourceOfVisit, type SearchSource } from "../lib/search-log";
 
   const PAGE = 30;
   const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
@@ -88,15 +89,26 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     search();
   }
 
+  // Results update while typing, so a search is logged once typing stops, on submit, or on leaving the page
+  let settle: number | undefined;
+  function log(from: SearchSource) {
+    clearTimeout(settle);
+    settle = undefined;
+    logSearch({ find: find.value.trim(), near: near.value.trim(), results: found.length, from });
+  }
+
   let timer: number | undefined;
   form.addEventListener("input", () => {
     clearTimeout(timer);
     timer = window.setTimeout(search, 150);
+    clearTimeout(settle);
+    settle = window.setTimeout(() => log("directory"), 3000);
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     clearTimeout(timer);
     search();
+    log("directory");
     const url = link(find.value.trim(), near.value.trim());
     if (url !== location.pathname + location.search) history.pushState(null, "", url);
     (document.activeElement as HTMLElement | null)?.blur(); // closes the phone keyboard
@@ -108,5 +120,11 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
     list.children[next]?.querySelector("a")?.focus();
   });
   window.addEventListener("popstate", readUrl);
+  window.addEventListener("pagehide", () => {
+    if (!settle) return;
+    search();
+    log("directory");
+  });
   readUrl();
+  log(sourceOfVisit());
 </script>

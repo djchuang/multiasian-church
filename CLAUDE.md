@@ -15,6 +15,7 @@ Static site built with Astro 5, hosted on Cloudflare Pages. Every push to `main`
 - `src/layouts/Base.astro` – head, header, footer. `src/components/Header.astro` – menu.
 - `public/_redirects` – Cloudflare Pages redirects (short links like /book/, /kindle/).
 - `public/wp-content/uploads/` – images from the old WordPress site, same paths as before.
+- `src/lib/search-log.ts` – sends each /directory/ search to the "search log" tab of the church spreadsheet, through the Google Apps Script in `scripts/search-log.gs`. Record only the search itself, never anything about the visitor.
 
 ## Rules
 - Keep existing permalinks unchanged so old links and search results still work. If a URL must change, add a 301 in `public/_redirects`.
