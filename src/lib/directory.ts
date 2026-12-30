@@ -1,5 +1,6 @@
 // Search rules for /directory/. Used at build time and in the browser.
 import areas from "../data/areas.json";
+import { normalize } from "./normalize";
 
 export interface Church { name: string; city: string; state: string; url: string; year: string; region: string; pastor: string; }
 
@@ -26,12 +27,6 @@ const NICKNAMES: Record<string, string> = {
   dc: "washington, dc", "washington dc": "washington, dc", philly: "philadelphia",
 };
 
-export const normalize = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/['’.]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9,]+/g, " ")
-    .replace(/\bsaint\b/g, "st").replace(/\bmount\b/g, "mt")
-    .replace(/\s*,[\s,]*/g, ", ").replace(/^[\s,]+|[\s,]+$/g, "");
-
 const words = (s: string) => normalize(s).split(/[ ,]+/).filter(Boolean);
 const startsAWord = (hay: string[], token: string) => hay.some((w) => w.startsWith(token));
 
@@ -40,11 +35,21 @@ const inArea = (area: (typeof areas)[number], c: Church) =>
 
 const findArea = (q: string) => areas.find((a) => [a.name, ...a.aliases].some((n) => normalize(n) === q));
 
+/** Trims a location down to what the rules below and places.ts compare. */
+export function cleanLocation(query: string) {
+  const q = normalize(query).replace(/,? (usa|us|united states)$/, "");
+  return Object.hasOwn(NICKNAMES, q) ? NICKNAMES[q] : q;
+}
+
+/** True for a state, province, named area or Canada: these list everything inside instead of measuring distance. */
+export const isRegion = (q: string) =>
+  q === "canada" || !!findArea(q) || [...Object.entries(US), ...Object.entries(CANADA)]
+    .some(([code, name]) => q === code.toLowerCase() || q === normalize(name));
+
 /** Returns a test for the location box: a city, a state or province, "City, ST", an area, or Canada. */
 export function locationTest(query: string): (c: Church) => boolean {
-  let q = normalize(query).replace(/,? (usa|us|united states)$/, "");
+  const q = cleanLocation(query);
   if (!q) return () => true;
-  q = NICKNAMES[q] ?? q;
   if (q === "canada") return (c) => c.state in CANADA;
   const area = findArea(q);
   if (area) return (c) => inArea(area, c);
