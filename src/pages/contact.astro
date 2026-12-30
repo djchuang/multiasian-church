@@ -1,0 +1,61 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+// Title and intro come from src/content/pages/contact.md. The form sends to scripts/search-log.gs, which emails it.
+const page = (await getEntry("pages", "contact"))!;
+const { Content } = await render(page);
+---
+<Base title={page.data.title} description={page.data.excerpt} image={page.data.image}>
+  <article class="wrap prose add-page">
+    <header class="entry-header"><h1>{page.data.title}</h1></header>
+    <div id="intro"><Content /></div>
+    <noscript><p class="notice">This form needs JavaScript. Please use the email address above instead.</p></noscript>
+    <form class="add-form" id="contact">
+      <label class="wide"><span>Name</span><input name="name" required maxlength="100" autocomplete="name" /></label>
+      <label><span>Email</span><input name="email" type="email" required maxlength="100" autocomplete="email" pattern={String.raw`[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+`} title="An email address, such as name@example.org" /></label>
+      <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" maxlength="40" autocomplete="tel" /></label>
+      <label class="wide"><span>Message</span><textarea name="message" required maxlength="5000" rows="8"></textarea></label>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="trap" tabindex="-1" autocomplete="off" /></label>
+      <p class="wide"><button class="button" type="submit">Send message</button></p>
+      <p class="wide notice" id="problem" role="alert" hidden></p>
+    </form>
+    <p class="notice" id="done" tabindex="-1" hidden>Thank you! Your message was sent.</p>
+  </article>
+</Base>
+<script>
+  import { ENDPOINT } from "../lib/sheet-script";
+
+  const PROBLEMS: Record<string, string> = {
+    missing: "Please check your name, email and message, then try again.",
+    full: "The form has reached its limit for today. Please use the email address above instead.",
+  };
+
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const form = $<HTMLFormElement>("#contact"), done = $("#done"), problem = $("#problem"), intro = $("#intro");
+  const button = form.querySelector("button")!;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    button.textContent = "Sending…";
+    problem.hidden = true;
+    let answer = "";
+    try {
+      // A plain-text body needs no CORS preflight, which Apps Script can't answer
+      const body = JSON.stringify({ ...Object.fromEntries(new FormData(form)), type: "contact" });
+      answer = (await (await fetch(ENDPOINT, { method: "POST", body })).text()).trim();
+    } catch { /* shown below */ }
+    button.disabled = false;
+    button.textContent = "Send message";
+    if (answer === "sent") {
+      form.hidden = intro.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } else {
+      problem.textContent = PROBLEMS[answer] ?? "That didn’t go through. Please try again in a minute, or use the email address above.";
+      problem.hidden = false;
+    }
+  });
+</script>

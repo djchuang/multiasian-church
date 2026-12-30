@@ -1,9 +1,7 @@
 // Records what people search for on /directory/ in the "search log" tab of the church spreadsheet.
 // Only the search, the number of results and where it was made are sent; the script adds the time.
 import { normalize } from "./directory";
-
-// Web app address of scripts/search-log.gs, ending in /exec. Empty it to stop logging.
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZpD8yguJSNTtP7Sj7nd0MdYu1KNmQqKeyTjrnGlfr18MwZ2UAclxeMdE5fkwc5SbKpw/exec";
+import { ENDPOINT } from "./sheet-script";
 
 export type SearchSource = "home page" | "directory" | "link";
 interface Search { find: string; near: string; results: number; from: SearchSource; }
@@ -21,7 +19,7 @@ function isRepeat(key: string) {
 }
 
 export function logSearch({ find, near, results, from }: Search) {
-  if (!ENDPOINT || location.hostname !== new URL(import.meta.env.SITE).hostname) return; // live site only
+  if (location.hostname !== new URL(import.meta.env.SITE).hostname) return; // live site only
   if (navigator.webdriver || /bot|crawl|spider/i.test(navigator.userAgent)) return;
   if (find.length + near.length < 2 || isPrivate(find) || isPrivate(near)) return;
   if (isRepeat(`${normalize(find)}|${normalize(near)}`)) return;

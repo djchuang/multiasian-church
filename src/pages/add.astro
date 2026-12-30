@@ -43,8 +43,8 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
   </article>
 </Base>
 <script>
-  // Web app address of scripts/search-log.gs, the same one src/lib/search-log.ts uses
-  const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZpD8yguJSNTtP7Sj7nd0MdYu1KNmQqKeyTjrnGlfr18MwZ2UAclxeMdE5fkwc5SbKpw/exec";
+  import { ENDPOINT } from "../lib/sheet-script";
+
   const PROBLEMS: Record<string, string> = {
     missing: "Please check the church name, city, state and website, then try again.",
     full: "The form has reached its limit for today. Please try again tomorrow.",

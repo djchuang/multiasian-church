@@ -8,6 +8,4 @@ wpId: 315
 order: 0
 ---
 
-The author of MultiAsian.Church, DJ Chuang, would love to hear from you! Thanks for completing this form to make contact.
-
-Email [djchuang@multiasian.church](mailto:djchuang@multiasian.church).
+The author of MultiAsian.Church, DJ Chuang, would love to hear from you! Thanks for completing this form to make contact, or email [djchuang@multiasian.church](mailto:djchuang@multiasian.church).

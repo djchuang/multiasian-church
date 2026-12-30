@@ -133,7 +133,7 @@ a:hover { color: var(--orange); }
 .church-list .site { font-weight: 700; }
 .directory button.button { border: 0; cursor: pointer; }
 
-/* Add a church form */
+/* Add a church and contact forms */
 .add-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
 .add-form [hidden], .add-page [hidden] { display: none; }
 .add-form label { display: block; }
