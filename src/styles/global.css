@@ -118,6 +118,9 @@ a:hover { color: var(--orange); }
 .finder-bar input::placeholder { color: var(--muted); opacity: 1; }
 .finder-bar button { flex: none; width: 4rem; display: grid; place-items: center; border: 0; border-radius: 0 6px 6px 0; background: var(--button); color: var(--paper); cursor: pointer; }
 .finder-bar button:hover { background: var(--ink); }
+.home-finder { border-top: 1px solid var(--rule); padding-block: 1.75rem; margin-bottom: 2.5rem; }
+.home-finder h2 { color: var(--orange); font: 700 1.6rem/1.25 var(--sans); margin: 0 0 1rem; }
+.home-finder p { margin: 0.85rem 0 0; font-size: 1rem; }
 .directory h1 { color: var(--orange); font: 800 clamp(1.7rem, 3.5vw, 2.4rem)/1.12 var(--sans); letter-spacing: -0.02em; margin: 2rem 0 0.5rem; }
 .directory [hidden] { display: none; }
 .directory-status { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-size: 1rem; }
