@@ -12,11 +12,11 @@ wpId: 2
 
 ![](/wp-content/uploads/2016/11/multiasian-600h-204x300.png)
 
-MultiAsian.Church is also the website for the book by the same title, **[MultiAsian.Church: A Future for Asian Americans in a Multiethnic World](/ebook/)**. The author wrote the book to be an informative resource & discussion starter for the future of Asian American and multiethnic churches,  consolidating his research and experiences gathered over nearly 20 years through many conversations with pastors and church leaders and attending relevant churches. 
+MultiAsian.Church is also the website for the book by the same title, **[MultiAsian.Church: A Future for Asian Americans in a Multiethnic World](/ebook/)**. The [author wrote the book to be an informative resource & discussion starter for the future of Asian](https://thirtynetwork.wordpress.com/) American and multiethnic churches,  consolidating his research and experiences gathered over nearly 20 years through many conversations with pastors and church leaders and attending relevant churches. 
 
-As a model for openness and transparency, we are making available for you to see [the finances for this book project](/about/financials/)—**100%** of proceeds from book sales will go to Thirty Network to advance the leadership of Asian American church leaders in a multiethnic world.
+For open transparency, we are making available for you to see [the finances for this book project](/about/financials/)—**100%** of proceeds from sales go to Thirty Network to advance the leadership of Asian American church leaders in a multiethnic world.
 
-The [digital edition](/ebook/) of the **MultiAsian.Church** book is available for instant download, launched during the Thirty Network session @ Exponential West 2016. And the [**print edition** is available on amazon.com](/book/).
+The [digital edition](/ebook/) of the **MultiAsian.Church** eBook is available for instant download, launched during the [Thirty Network session @ Exponential West 2016](https://thirtynetwork.wordpress.com/). And the [**print edition** is available on amazon.com](/book/).
 
 [![djchuang](/wp-content/uploads/2015/09/djchuang2013x.jpeg)](https://djchuang.com)
 
