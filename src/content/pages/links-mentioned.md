@@ -15,4 +15,3 @@ multiasian.church/directory
 multiasian.church/leadership
 multiasian.church/planting
 multiasian.church/contact
-multiasian.church/subscribe
