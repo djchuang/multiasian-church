@@ -1,0 +1,45 @@
+[
+  {
+    "name": "San Francisco Bay Area",
+    "aliases": ["Bay Area", "SF Bay Area"],
+    "cities": {
+      "CA": ["Belmont", "Berkeley", "Campbell", "Castro Valley", "Fremont", "Hayward", "Millbrae", "Milpitas", "Mountain View", "Newark", "Novato", "Oakland", "Palo Alto", "Pleasanton", "San Francisco", "San Jose", "San Leandro", "San Mateo", "San Ramon", "Sunnyvale", "Union City"]
+    }
+  },
+  {
+    "name": "Northern California",
+    "aliases": ["NorCal"],
+    "cities": {
+      "CA": ["Belmont", "Berkeley", "Campbell", "Castro Valley", "Elk Grove", "Fremont", "Hayward", "Millbrae", "Milpitas", "Mountain View", "Newark", "Novato", "Oakland", "Palo Alto", "Pleasanton", "Sacramento", "San Francisco", "San Jose", "San Leandro", "San Mateo", "San Ramon", "Sunnyvale", "Union City"]
+    }
+  },
+  {
+    "name": "Orange County, CA",
+    "aliases": ["Orange County", "OC"],
+    "cities": {
+      "CA": ["Anaheim", "Brea", "Buena Park", "Costa Mesa", "Fountain Valley", "Fullerton", "Garden Grove", "Irvine", "Mission Viejo", "Orange", "Orange County", "Santa Ana", "Tustin", "Westminster", "Yorba Linda"]
+    }
+  },
+  {
+    "name": "Los Angeles County",
+    "aliases": ["LA County", "Greater Los Angeles", "Los Angeles area", "LA area"],
+    "cities": {
+      "CA": ["Alhambra", "Altadena", "Arcadia", "Artesia", "Bellflower", "Cerritos", "Chatsworth", "Compton", "El Monte", "Gardena", "Glendale", "La Crescenta", "Lakewood", "Lawndale", "Lomita", "Long Beach", "Los Angeles", "North Hills", "Palos Verdes", "Pasadena", "Rolling Hills Estates", "Rosemead", "Rowland Heights", "San Gabriel", "San Gabriel Valley", "Santa Monica", "Sierra Madre", "Torrance", "Walnut", "Whittier", "Woodland Hills"]
+    }
+  },
+  {
+    "name": "Southern California",
+    "aliases": ["SoCal"],
+    "cities": {
+      "CA": ["Alhambra", "Altadena", "Anaheim", "Arcadia", "Artesia", "Bellflower", "Brea", "Buena Park", "Cerritos", "Chatsworth", "Chino", "Compton", "Costa Mesa", "El Monte", "Fountain Valley", "Fullerton", "Garden Grove", "Gardena", "Glendale", "Irvine", "La Crescenta", "Lakewood", "Lawndale", "Lomita", "Long Beach", "Los Angeles", "Mission Viejo", "North Hills", "Orange", "Orange County", "Palos Verdes", "Pasadena", "Riverside", "Rolling Hills Estates", "Rosemead", "Rowland Heights", "San Diego", "San Gabriel", "San Gabriel Valley", "Santa Ana", "Santa Monica", "Sierra Madre", "Torrance", "Tustin", "Walnut", "Westminster", "Whittier", "Woodland Hills", "Yorba Linda"]
+    }
+  },
+  {
+    "name": "Greater New York City",
+    "aliases": ["Greater NYC", "NYC area", "New York metro"],
+    "cities": {
+      "NY": ["Brooklyn", "Flushing", "Glen Oaks", "Great Neck", "Hicksville", "Little Neck", "New York", "Suffern"],
+      "NJ": ["Berkeley Heights", "Bridgewater", "East Brunswick", "Englewood", "Englewood Cliffs", "Glen Rock", "Iselin", "New Brunswick", "New Milford", "Northvale", "Palisades Park", "Paramus", "Ridgefield", "Ridgewood", "Somerset", "Teaneck", "Teterboro", "West Orange"]
+    }
+  }
+]

@@ -1,0 +1,58 @@
+name: Import churches
+# Copies the church spreadsheet into src/data/churches.json once a day and deploys if it changed.
+# The repository secret CHURCH_SHEET_CSV_URL holds the CSV link of the sheet's published tab,
+# which has only the public columns.
+on:
+  schedule:
+    - cron: "17 10 * * *" # 10:17 UTC, early morning in California
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Import even if the list shrinks by more than 20%
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write # to start Deploy, since a push made here does not
+concurrency: import-churches
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    env:
+      SHEET_URL: ${{ secrets.CHURCH_SHEET_CSV_URL }}
+      FORCE: ${{ inputs.force && '--force' || '' }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check setup
+        id: setup
+        run: |
+          if [ -z "$SHEET_URL" ]; then
+            echo "::warning::Nothing imported: the CHURCH_SHEET_CSV_URL secret is not set."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.setup.outputs.ready
+        with:
+          ref: main
+      - name: Import
+        if: steps.setup.outputs.ready
+        id: import
+        run: |
+          curl -fsSL --retry 3 --max-time 60 -o "$RUNNER_TEMP/churches.csv" "$SHEET_URL"
+          python3 scripts/import-churches.py "$RUNNER_TEMP/churches.csv" $FORCE
+          git diff --quiet -- src/data/churches.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.import.outputs.changed
+        with:
+          node-version: 22
+      - name: Build, commit and deploy
+        if: steps.import.outputs.changed
+        run: |
+          npm ci
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update church directory from the spreadsheet" -- src/data/churches.json
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

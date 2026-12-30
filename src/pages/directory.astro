@@ -1,0 +1,125 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import churches from "../data/churches.json";
+import { areaNames, stateName } from "../lib/directory";
+
+// Title and text come from src/content/pages/directory.md; the list from src/data/churches.json.
+const page = (await getEntry("pages", "directory"))!;
+const { Content } = await render(page);
+const places = [
+  ...areaNames,
+  "Canada",
+  ...[...new Set(churches.map((c) => stateName(c.state)))].sort(),
+  ...[...new Set(churches.map((c) => `${c.city}, ${c.state}`))].sort(),
+];
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+<Base title={page.data.title} description={page.data.excerpt} image={page.data.image}>
+  <div class="finder">
+    <form class="wrap finder-bar" role="search" action="/directory/" method="get">
+      <label><span>Find</span><input type="search" name="find" placeholder="church name or pastor" autocomplete="off" enterkeyhint="search" /></label>
+      <label><span>Near</span><input type="search" name="near" placeholder="city, state, or Canada" autocomplete="off" list="places" enterkeyhint="search" /></label>
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+      </button>
+      <datalist id="places">{places.map((p) => <option value={p} />)}</datalist>
+    </form>
+  </div>
+  <div class="wrap directory">
+    <h1>{page.data.title}</h1>
+    <div class="directory-status">
+      <p id="count" role="status">{churches.length} churches</p>
+      <a id="widen" href="/directory/" hidden></a>
+      <a id="clear" href="/directory/" hidden>Clear search</a>
+    </div>
+    <ul class="church-list" id="churches">
+      {churches.map((c) => (
+        <li>
+          <h2><a href={c.url}>{c.name}</a></h2>
+          <p class="place">{c.city}, {c.state}</p>
+          {(c.pastor || c.year) && <p>{[c.pastor && `Pastor: ${c.pastor}`, c.year && (c.year.endsWith("?") ? `Started around ${c.year.slice(0, 4)}` : `Started ${c.year}`)].filter(Boolean).join(" · ")}</p>}
+          <p class="site">{host(c.url)}</p>
+        </li>
+      ))}
+    </ul>
+    <p id="none" class="notice" hidden>No churches match that search. Try fewer words, a nearby city, or a state. ZIP codes don’t work here.</p>
+    <button type="button" class="button" id="more" hidden>Show more churches</button>
+    <div class="prose"><Content /></div>
+  </div>
+</Base>
+<script>
+  import data from "../data/churches.json";
+  import { areaAround, keywordScore, locationTest } from "../lib/directory";
+
+  const PAGE = 30;
+  const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+  const form = $<HTMLFormElement>(".finder-bar");
+  const find = form.elements.namedItem("find") as HTMLInputElement;
+  const near = form.elements.namedItem("near") as HTMLInputElement;
+  const list = $("#churches"), count = $("#count"), more = $("#more"), none = $("#none");
+  const widen = $<HTMLAnchorElement>("#widen"), clear = $("#clear");
+  // The list is built from the same file in the same order, so positions line up
+  const rows = [...list.children] as HTMLElement[];
+  let found: number[] = [];
+  let shown = PAGE;
+
+  const link = (f: string, n: string) => {
+    const params = new URLSearchParams();
+    if (f) params.set("find", f);
+    if (n) params.set("near", n);
+    return params.size ? `/directory/?${params}` : "/directory/";
+  };
+
+  function draw() {
+    list.replaceChildren(...found.slice(0, shown).map((i) => rows[i]));
+    more.hidden = found.length <= shown;
+  }
+
+  function search() {
+    const f = find.value.trim(), n = near.value.trim();
+    const isNear = locationTest(n);
+    const scored = data.map((c, i) => ({ i, score: isNear(c) ? keywordScore(f, c) : 0 })).filter((r) => r.score);
+    found = scored.sort((a, b) => b.score - a.score || a.i - b.i).map((r) => r.i);
+    shown = PAGE;
+    draw();
+    count.textContent = `${found.length} ${found.length === 1 ? "church" : "churches"}${f ? ` for “${f}”` : ""}${n ? ` in “${n}”` : ""}`;
+    none.hidden = found.length > 0;
+    clear.hidden = !f && !n;
+    const area = n ? areaAround(data.filter(isNear), data) : undefined;
+    widen.hidden = !area;
+    if (area) {
+      widen.textContent = `Search all of ${area.name}`;
+      widen.href = link(f, area.name);
+    }
+  }
+
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    find.value = params.get("find") ?? "";
+    near.value = params.get("near") ?? "";
+    search();
+  }
+
+  let timer: number | undefined;
+  form.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = window.setTimeout(search, 150);
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    clearTimeout(timer);
+    search();
+    const url = link(find.value.trim(), near.value.trim());
+    if (url !== location.pathname + location.search) history.pushState(null, "", url);
+    (document.activeElement as HTMLElement | null)?.blur(); // closes the phone keyboard
+  });
+  more.addEventListener("click", () => {
+    const next = shown;
+    shown += PAGE;
+    draw();
+    list.children[next]?.querySelector("a")?.focus();
+  });
+  window.addEventListener("popstate", readUrl);
+  readUrl();
+</script>

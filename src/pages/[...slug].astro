@@ -6,7 +6,7 @@ import { formatDate, slugify } from "../lib/site";
 
 export async function getStaticPaths() {
   // Pages handled by their own templates
-  const SKIP = new Set(["home", "blog", "posts"]);
+  const SKIP = new Set(["home", "blog", "posts", "directory"]);
   const pages = await getCollection("pages", (p) => !p.data.draft && !SKIP.has(p.id));
   const posts = await getCollection("posts", (p) => !p.data.draft);
   const seen = new Set<string>();
