@@ -55,7 +55,7 @@ a:hover { color: var(--orange); }
 .hero { padding-block: clamp(3rem, 8vw, 6rem) 2rem; }
 .hero h1 {
   color: var(--orange);
-  font: 800 clamp(2.4rem, 6vw, 4.6rem)/1.04 var(--sans);
+  font: 800 clamp(2.4rem, 6vw, 3.2em)/1.04 var(--sans);
   letter-spacing: -0.025em; max-width: 16ch; margin: 0 0 1.75rem;
 }
 
