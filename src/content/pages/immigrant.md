@@ -1,5 +1,5 @@
 ---
-title: "ethnic Asian Churches in North America"
+title: "immigrant Asian Churches in North America"
 draft: false
 date: "2026-12-30T13:43:00"
 permalink: "/immigrant/"
@@ -8,14 +8,21 @@ updated: "2022-04-15T12:10:42"
 wpId: 2033
 ---
 
-### about ethnic Asian American churches
+### immigrant Asian American churches
 
-This is a listing of ethnic Asian churches, with leadership that is primarily Asian language and/or Asian culture. See also [a list of Hmong-American churches](https://www.facebook.com/koobxwm79/posts/10159822613814254).
+This is a directory of immigrant Asian churches with leadership that is primarily Asian language and/or Asian culture.
 
-Yes there is a wide variety of diversity among Asian American churches because there are at least 34 unique ethnicities, languages, and cultures under the "Asian American" category. Just as every church has its own culture, so to speak, when a church is identified as Chinese, Korean, Vietnamese, Asian Indian, Filipino, or having another Asian language leadership, that affects many aspects of its church life.
+**Asian American diversity**
 
-Broadly speaking, the dynamics of churches with an Asian cultural leadership is noticeably different than the dynamics of churches with an American cultural leadership. And, those [churches that consists of a more diverse multiracial congregation](/directory/) could have a wider range of multicultural dynamics.
+There is a wide variety of diversity among Asian American churches because there are at least 34 unique ethnicities, languages, and cultures under the "Asian American" category. Just as every church has its own culture, so to speak, when a church is identified as Chinese, Korean, Vietnamese, Asian Indian, Filipino, or having another Asian language leadership, that affects many aspects of its church life.
 
-Differences do not mean one is better or worse than the other kind, one is right and the other is wrong. Different is just different. Having 2 listings acknowledges and respects those distinctions.
+**multicultural & multiracial dynamics**
 
-[Largest Korean and Chinese Churches in North America](/data/largest-korean-and-chinese-churches-in-north-america/)
+Broadly speaking, the dynamics of churches with an Asian cultural leadership is noticeably different than the dynamics of churches with an American cultural leadership. And, those [English churches that consists of a more diverse multiracial congregation](/directory/) could have a different kind of multicultural dynamics.
+
+Differences do not mean one is better or worse than the other kind, one is right and the other is wrong. Different is just different. Having 2 directories shows those distinctions.
+
+**other listings** 
+
+* [a list of Hmong-American churches](https://www.facebook.com/koobxwm79/posts/10159822613814254)
+* [Largest Korean and Chinese Churches in North America](/data/largest-korean-and-chinese-churches-in-north-america/) (circa 2010)
