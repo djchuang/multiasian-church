@@ -5,6 +5,8 @@
 /feed/           /rss.xml                                                 301
 /subscribe       /blog/                                                   301
 /subscribe/      /blog/                                                   301
+/asian           /immigrant/                                              301
+/asian/          /immigrant/                                              301
 /resources       /data/                                                   301
 /resources/      /data/                                                   301
 /exchurches      https://www.pinterest.com/djchuang/ex-church/            301

@@ -2,17 +2,15 @@
 title: "ethnic Asian Churches in North America"
 draft: false
 date: "2026-12-30T13:43:00"
-permalink: "/asian/"
+permalink: "/immigrant/"
 order: 0
 updated: "2022-04-15T12:10:42"
 wpId: 2033
 ---
 
-This is a listing of ethnic Asian churches, with leadership that is primarily Asian language and/or Asian culture.
-
-https://airtable.com/embed/shr0twgNYovKmXiIr?backgroundColor=yellow&layout=card&viewControls=on
-
 ### about ethnic Asian American churches
+
+This is a listing of ethnic Asian churches, with leadership that is primarily Asian language and/or Asian culture. See also [a list of Hmong-American churches](https://www.facebook.com/koobxwm79/posts/10159822613814254).
 
 Yes there is a wide variety of diversity among Asian American churches because there are at least 34 unique ethnicities, languages, and cultures under the "Asian American" category. Just as every church has its own culture, so to speak, when a church is identified as Chinese, Korean, Vietnamese, Asian Indian, Filipino, or having another Asian language leadership, that affects many aspects of its church life.
 
