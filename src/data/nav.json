@@ -18,7 +18,16 @@
     {
       "label": "Directory",
       "href": "/directory/",
-      "children": []
+      "children": [
+        {
+          "label": "MultiAsian",
+          "href": "/directory/"
+        },
+        {
+          "label": "Immigrant",
+          "href": "/immigrant/"
+        }
+      ]
     },
     {
       "label": "Resources",

@@ -13,9 +13,9 @@ const isCurrent = (href: string) => href !== "/" && path.startsWith(href);
           <li>
             {item.children?.length ? (
               <details>
-                <summary class={isCurrent(item.href) ? "current" : ""}>{item.label}</summary>
+                <summary class={[item, ...item.children].some((x) => isCurrent(x.href)) ? "current" : ""}>{item.label}</summary>
                 <ul>
-                  <li><a href={item.href}>{item.label === "Resources" ? "All resources" : `${item.label} overview`}</a></li>
+                  {!item.children.some((c) => c.href === item.href) && <li><a href={item.href}>{item.label === "Resources" ? "All resources" : `${item.label} overview`}</a></li>}
                   {item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
                 </ul>
               </details>

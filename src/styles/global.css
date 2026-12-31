@@ -160,6 +160,10 @@ a:hover { color: var(--orange); }
   .finder-bar label:first-child { border-radius: 6px 6px 0 0; border-bottom: 0; }
   .finder-bar button { width: 100%; height: 3rem; border-radius: 0 0 6px 6px; }
   body { font-size: 1.0625rem; }
+  /* Menus open below the whole nav, so none runs off the screen */
+  .site-header nav { position: relative; width: 100%; }
+  .site-header details { position: static; }
+  .site-header details ul { left: 0; right: 0; min-width: 0; }
   .home-content > p:has(img) { float: none; max-width: 100%; margin: 0 0 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
