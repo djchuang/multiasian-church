@@ -1,0 +1,11 @@
+---
+import Directory from "../components/Directory.astro";
+import churches from "../data/immigrant-churches.json";
+// Title and text come from src/content/pages/immigrant.md
+---
+<Directory page="immigrant" path="/immigrant/" churches={churches} findHint="church name or language" />
+<script>
+  import data from "../data/immigrant-churches.json";
+  import { startDirectory } from "../lib/directory-page";
+  startDirectory(data);
+</script>

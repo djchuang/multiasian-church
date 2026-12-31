@@ -3,14 +3,14 @@
     "name": "San Francisco Bay Area",
     "aliases": ["Bay Area", "SF Bay Area"],
     "cities": {
-      "CA": ["Belmont", "Berkeley", "Campbell", "Castro Valley", "Fremont", "Hayward", "Millbrae", "Milpitas", "Mountain View", "Newark", "Novato", "Oakland", "Palo Alto", "Pleasanton", "San Francisco", "San Jose", "San Leandro", "San Mateo", "San Ramon", "Sunnyvale", "Union City"]
+      "CA": ["Belmont", "Berkeley", "Campbell", "Castro Valley", "Cupertino", "Fremont", "Hayward", "Menlo Park", "Millbrae", "Milpitas", "Mountain View", "Newark", "Novato", "Oakland", "Palo Alto", "Pleasanton", "Redwood City", "San Francisco", "San Jose", "San Leandro", "San Mateo", "San Ramon", "Santa Clara", "Saratoga", "Sunnyvale", "Union City"]
     }
   },
   {
     "name": "Northern California",
     "aliases": ["NorCal"],
     "cities": {
-      "CA": ["Belmont", "Berkeley", "Campbell", "Castro Valley", "Elk Grove", "Fremont", "Hayward", "Millbrae", "Milpitas", "Mountain View", "Newark", "Novato", "Oakland", "Palo Alto", "Pleasanton", "Sacramento", "San Francisco", "San Jose", "San Leandro", "San Mateo", "San Ramon", "Sunnyvale", "Union City"]
+      "CA": ["Belmont", "Berkeley", "Campbell", "Castro Valley", "Cupertino", "Elk Grove", "Fremont", "Hayward", "Menlo Park", "Millbrae", "Milpitas", "Mountain View", "Newark", "Novato", "Oakland", "Palo Alto", "Pleasanton", "Redwood City", "Sacramento", "San Francisco", "San Jose", "San Leandro", "San Mateo", "San Ramon", "Santa Clara", "Saratoga", "Sunnyvale", "Union City"]
     }
   },
   {
@@ -39,7 +39,7 @@
     "aliases": ["Greater NYC", "NYC area", "New York metro"],
     "cities": {
       "NY": ["Brooklyn", "Flushing", "Glen Oaks", "Great Neck", "Hicksville", "Little Neck", "New York", "Suffern"],
-      "NJ": ["Berkeley Heights", "Bridgewater", "East Brunswick", "Englewood", "Englewood Cliffs", "Glen Rock", "Iselin", "New Brunswick", "New Milford", "Northvale", "Palisades Park", "Paramus", "Ridgefield", "Ridgewood", "Somerset", "Teaneck", "Teterboro", "West Orange"]
+      "NJ": ["Berkeley Heights", "Bridgewater", "East Brunswick", "Edison", "Englewood", "Englewood Cliffs", "Glen Rock", "Iselin", "New Brunswick", "New Milford", "Northvale", "Palisades Park", "Paramus", "Ridgefield", "Ridgewood", "Somerset", "Teaneck", "Teterboro", "West Orange"]
     }
   }
 ]

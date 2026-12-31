@@ -1,7 +1,9 @@
 name: Import churches
-# Copies the church spreadsheet into src/data/churches.json once a day and deploys if it changed.
+# Copies the church spreadsheet into src/data/churches.json and src/data/immigrant-churches.json once a day
+# and deploys if they changed.
 # The repository secret CHURCH_SHEET_CSV_URL holds the CSV link of the sheet's published tab,
-# which has only the public columns.
+# which has only the public columns. The list for /immigrant/ is the "Asian-public" tab of the same
+# spreadsheet, so its link is that one with another gid.
 on:
   schedule:
     - cron: "17 10 * * *" # 10:17 UTC, early morning in California
@@ -21,6 +23,7 @@ jobs:
     env:
       SHEET_URL: ${{ secrets.CHURCH_SHEET_CSV_URL }}
       FORCE: ${{ inputs.force && '--force' || '' }}
+      IMMIGRANT_GID: "791107746"
       GH_TOKEN: ${{ github.token }}
     steps:
       - name: Check setup
@@ -41,7 +44,13 @@ jobs:
         run: |
           curl -fsSL --retry 3 --max-time 60 -o "$RUNNER_TEMP/churches.csv" "$SHEET_URL"
           python3 scripts/import-churches.py "$RUNNER_TEMP/churches.csv" $FORCE
-          git diff --quiet -- src/data/churches.json || echo "changed=true" >> "$GITHUB_OUTPUT"
+          # A problem with this tab must not hold up the main list; the last step reports it
+          immigrant_url=$(sed -E "s/([?&]gid=)[0-9]+/\1$IMMIGRANT_GID/" <<< "$SHEET_URL")
+          if ! { curl -fsSL --retry 3 --max-time 60 -o "$RUNNER_TEMP/immigrant.csv" "$immigrant_url" &&
+                 python3 scripts/import-churches.py --immigrant "$RUNNER_TEMP/immigrant.csv" $FORCE; }; then
+            echo "immigrant_failed=true" >> "$GITHUB_OUTPUT"
+          fi
+          git diff --quiet -- src/data/churches.json src/data/immigrant-churches.json || echo "changed=true" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         if: steps.import.outputs.changed
         with:
@@ -53,6 +62,11 @@ jobs:
           npm run build
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update church directory from the spreadsheet" -- src/data/churches.json
+          git commit -m "Update church directory from the spreadsheet" -- src/data/churches.json src/data/immigrant-churches.json
           git push origin HEAD:main
           gh workflow run deploy.yml --ref main
+      - name: Report a failed immigrant church import
+        if: steps.import.outputs.immigrant_failed
+        run: |
+          echo "::error::The immigrant church list was not imported. See the Import step."
+          exit 1

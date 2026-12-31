@@ -1,0 +1,55 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import SearchBar from "./SearchBar.astro";
+import type { Church } from "../lib/directory";
+import { normalize } from "../lib/normalize";
+import { churchPlace, type GeoFile } from "../lib/places";
+import { readFileSync } from "node:fs";
+
+// A searchable church list: /directory/ and /immigrant/. The page that uses this also calls
+// startDirectory (src/lib/directory-page.ts) with the same list.
+interface Props { page: string; path: string; churches: Church[]; findHint?: string }
+const { page: id, path, churches, findHint } = Astro.props;
+const page = (await getEntry("pages", id))!;
+const { Content } = await render(page);
+const files: Record<string, GeoFile> = {};
+const at = churches.map((c) => {
+  const first = normalize(c.city)[0];
+  if (!first) return undefined;
+  const place = churchPlace(c, (files[first] ??= JSON.parse(readFileSync(`public/geo/${first}.json`, "utf8"))));
+  if (!place) console.warn(`No location for ${c.city}, ${c.state} (${c.name}): distance searches skip it. Add it to src/data/extra-places.json.`);
+  return place && `${place.lat},${place.lon}`;
+});
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+<Base title={page.data.title} description={page.data.excerpt} image={page.data.image}>
+  <div class="finder">
+    <div class="wrap"><SearchBar action={path} churches={churches} findHint={findHint} /></div>
+  </div>
+  <div class="wrap directory">
+    <h1>{page.data.title}</h1>
+    <div class="directory-status">
+      <p id="count" role="status">{churches.length} churches</p>
+      <a id="widen" href={path} hidden></a>
+      <a id="clear" href={path} hidden>Clear search</a>
+    </div>
+    <ul class="church-list" id="churches">
+      {churches.map((c, i) => (
+        <li data-at={at[i]}>
+          <h2>{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.name}</a> : c.name}</h2>
+          <p class="place">{c.city}, {c.state}<span class="miles"></span></p>
+          {c.languages && <p>{c.languages.includes(",") ? "Languages" : "Language"}: {c.languages}</p>}
+          {(c.pastor || c.year) && <p>{[c.pastor && `Pastor: ${c.pastor}`, c.year && (c.year.endsWith("?") ? `Est. around ${c.year.slice(0, 4)}` : `Est. ${c.year}`)].filter(Boolean).join(" · ")}</p>}
+          {c.url && <p class="site"><a href={c.url} target="_blank" rel="noopener">{host(c.url)}</a></p>}
+        </li>
+      ))}
+    </ul>
+    <p id="none" class="notice" hidden>No churches match that search. Try fewer words, or a city, ZIP code or state.</p>
+    <button type="button" class="button" id="more" hidden>Show more churches</button>
+    <div class="prose">
+      <Content />
+      <p class="credit">Distances are measured between city centers. Location data: <a href="https://www.geonames.org/">GeoNames</a>.</p>
+    </div>
+  </div>
+</Base>
