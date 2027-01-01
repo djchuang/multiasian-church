@@ -7,7 +7,7 @@ To run it by hand, download the tab as CSV, then:
     python3 scripts/import-churches.py [--immigrant] path/to/churches.csv
 
 This repo is public, so only the columns in COLUMNS and IMMIGRANT_COLUMNS are read. Pastor (found), Phone, Email,
-Flag and Source / Notes are ignored even if the CSV has them.
+Flag and Notes are ignored even if the CSV has them.
 """
 import csv
 import json

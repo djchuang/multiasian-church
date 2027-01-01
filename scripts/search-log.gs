@@ -45,7 +45,7 @@ function doPost(e) {
   }
 }
 
-// Adds one church below the last row. The time goes in Source Notes.
+// Adds one church below the last row. The time goes in Notes.
 function addChurch(data) {
   if (data.trap) return "added"; // a hidden box that only bots fill in
   const name = clean(data.name), state = clean(data.state);
@@ -87,7 +87,7 @@ function addChurch(data) {
   set("Phone", clean(data.phone));
   set("Email", clean(data.email));
   set("Flag", repeat ? `${REVIEW}; Possible duplicate` : REVIEW);
-  set("Source Notes", `Added from multiasian.church/add on ${time}${note ? `: ${note}` : ""}`);
+  set("Notes", `Added from multiasian.church/add on ${time}${note ? `: ${note}` : ""}`);
 
   const at = sheet.getLastRow() + 1;
   if (at > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 1);
