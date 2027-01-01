@@ -27,6 +27,16 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
         </select>
       </label>
       <label class="wide"><span>Website</span><input name="url" required maxlength="300" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="www.example.org" pattern={String.raw`\s*(https?://)?[^\s\/:@]+\.[^\s\/:@]+(/\S*)?\s*`} title="A web address, such as www.example.org" /></label>
+      <fieldset class="wide" id="languages">
+        <legend>Language(s)</legend>
+        {["English", "Korean", "Chinese", "Vietnamese", "Japanese"].map((l) => (
+          <label><input type="checkbox" name="languages" value={l} checked={l === "English"} /> {l}</label>
+        ))}
+        <span class="other">
+          <label><input type="checkbox" name="languages" value="Other" id="other" /> Other</label>
+          <input name="otherLanguage" aria-label="Other language" maxlength="100" />
+        </span>
+      </fieldset>
       <label><span>Pastor <small>(optional)</small></span><input name="pastor" maxlength="100" /></label>
       <label><span>Year started <small>(optional)</small></span><input name="year" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" title="A four-digit year" /></label>
       <label><span>Church phone <small>(optional, not published)</small></span><input name="phone" type="tel" maxlength="40" /></label>
@@ -38,7 +48,7 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
     </form>
     <div id="done" tabindex="-1" hidden>
       <p class="notice"><strong id="added"></strong> was sent. It will appear in the directory after it has been checked.</p>
-      <p><button class="button" type="button" id="another">Add another church</button> <a href="/directory/">Go to the directory</a></p>
+      <p><button class="button" type="button" id="another">Add another church</button> <a href="/directory/" id="list">Go to the directory</a></p>
     </div>
   </article>
 </Base>
@@ -46,7 +56,7 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
   import { ENDPOINT } from "../lib/sheet-script";
 
   const PROBLEMS: Record<string, string> = {
-    missing: "Please check the church name, city, state and website, then try again.",
+    missing: "Please check the church name, city, state, website and language, then try again.",
     full: "The form has reached its limit for today. Please try again tomorrow.",
   };
 
@@ -54,10 +64,25 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
   const form = $<HTMLFormElement>("#add"), done = $("#done"), problem = $("#problem"), intro = $("#intro");
   const button = form.querySelector("button")!;
 
+  const boxes = [...form.querySelectorAll<HTMLInputElement>("[name=languages]")];
+  const other = $<HTMLInputElement>("#other"), otherText = form.elements.namedItem("otherLanguage") as HTMLInputElement;
+  function checkLanguages() {
+    boxes[0].setCustomValidity(boxes.some((b) => b.checked) ? "" : "Choose at least one language.");
+    otherText.required = other.checked;
+  }
+  form.addEventListener("change", checkLanguages);
+  otherText.addEventListener("input", () => {
+    if (otherText.value.trim()) other.checked = true;
+    checkLanguages();
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (button.disabled) return;
-    const church = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const sent = new FormData(form);
+    const languages = sent.getAll("languages") as string[];
+    const church = { ...Object.fromEntries(sent), languages } as Record<string, string | string[]>;
+    if (!other.checked) church.otherLanguage = "";
     const picked = form.querySelector<HTMLOptionElement>("option:checked")!;
     const country = (picked.parentElement as HTMLOptGroupElement).label;
     button.disabled = true;
@@ -72,7 +97,9 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
     button.disabled = false;
     button.textContent = "Add this church";
     if (answer === "added") {
-      $("#added").textContent = church.name;
+      $("#added").textContent = church.name as string;
+      // The script sorts churches the same way: English only, or the immigrant church list
+      $<HTMLAnchorElement>("#list").href = languages.join() === "English" ? "/directory/" : "/immigrant/";
       form.hidden = intro.hidden = true;
       done.hidden = false;
       done.focus();
@@ -84,6 +111,7 @@ const groups = [["United States", US], ["Canada", CANADA]] as const;
 
   $("#another").addEventListener("click", () => {
     form.reset();
+    checkLanguages();
     done.hidden = true;
     form.hidden = intro.hidden = false;
     (form.elements.namedItem("name") as HTMLInputElement).focus();
