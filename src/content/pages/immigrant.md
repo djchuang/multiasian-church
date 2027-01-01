@@ -22,7 +22,7 @@ Broadly speaking, the dynamics of churches with an Asian cultural leadership is 
 
 Differences do not mean one is better or worse than the other kind, one is right and the other is wrong. Different is just different. Having 2 directories shows those distinctions.
 
-**other listings** 
+**other church listings & church directories**
 
-* [a list of Hmong-American churches](https://www.facebook.com/koobxwm79/posts/10159822613814254)
 * [Largest Korean and Chinese Churches in North America](/data/largest-korean-and-chinese-churches-in-north-america/) (circa 2010)
+* [Chin Baptist Churches USA Directory](https://cbcusa.org/church-directory)
