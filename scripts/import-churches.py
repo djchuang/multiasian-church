@@ -19,7 +19,9 @@ DATA = Path(__file__).resolve().parent.parent / "src/data"
 COLUMNS = ["Church Name", "City", "State", "Website URL", "Year Started", "Region", "Pastor"]
 IMMIGRANT_COLUMNS = ["Church Name", "City", "State", "Website URL", "Year Started", "Language", "Pastor"]
 CITY = {"New York City": "New York"}
-PROVINCE = {"QB": "QC", "Ontario": "ON", "Quebec": "QC", "British Columbia": "BC", "Alberta": "AB"}
+# The site stores two-letter codes, so states and provinces written out in the sheet are shortened
+CODES = {name.lower(): code for code, name in re.findall(
+    r'\b([A-Z]{2}): "([^"]+)"', (DATA.parent / "lib/directory.ts").read_text(encoding="utf-8"))} | {"qb": "QC"}
 
 
 def clean(value):
@@ -30,8 +32,8 @@ def convert(row, immigrant=False):
     city, state = clean(row["City"]), clean(row["State"])
     if state.startswith("Canada"):  # the sheet puts "Burnaby, BC" in City
         city, _, province = city.partition(",")
-        province = province.strip()
-        state = PROVINCE.get(province, province)
+        state = province.strip()
+    state = CODES.get(state.lower(), state)
     url = clean(row["Website URL"])
     if url and not re.match(r"https?://", url):
         url = "http://" + url
