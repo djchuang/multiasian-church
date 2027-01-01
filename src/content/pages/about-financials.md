@@ -1,11 +1,11 @@
 ---
 title: "Financials"
+draft: true
 date: "2016-10-19T17:07:24Z"
-updated: "2016-12-12T08:36:35"
 permalink: "/about/financials/"
-draft: false
-wpId: 190
 order: 0
+updated: "2016-12-12T08:36:35"
+wpId: 190
 ---
 
 We believe transparency is a good thing so we are sharing openly about our experience in producing this book. These estimates are provided for your information. *(updated November 5, 2016)*
